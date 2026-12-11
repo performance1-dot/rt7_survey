@@ -1,0 +1,3502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>RT 7기 역량모델링 · 다면평가</title>
+  <!-- =====================================================================
+       [GitHub Pages 연동 설정]
+       Google Apps Script에서 [배포 > 새 배포 > 웹 앱] (실행: 나 / 액세스: 모든 사용자)으로
+       발급받은 웹 앱 URL("https://script.google.com/macros/s/.../exec")을 아래에 입력하세요.
+       (Apps Script 자체 웹 앱 URL로 직접 접속할 때는 비워 두어도 자동 동작합니다)
+       ===================================================================== -->
+  <script>
+    window.GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwCBpQgtMQTZPx7qijYQDVZDhgECexGiCcgNbdQFUTbXWf_5wtTxvjOc00yIioK2hGriQ/exec";
+  </script>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #F2F4F6;
+      --surface: #FFFFFF;
+      --surface-sub: #F9FAFB;
+      --primary: #7C3AED;
+      --primary-dark: #6D28D9;
+      --primary-soft: #F3E8FF;
+      --primary-soft2: #EDE9FE;
+      --primary-text: #5B21B6;
+      --text-1: #191F28;
+      --text-2: #4E5968;
+      --text-3: #8B95A1;
+      --line: #E5E8EB;
+      --green: #00A854;
+      --green-bg: #E8FAF0;
+      --orange: #F57C00;
+      --orange-bg: #FFF4E5;
+      --amber-dark: #B45309;
+      --amber-soft: #FFF7ED;
+      --amber-line: #FDBA74;
+      --red: #F04452;
+      --red-bg: #FFEEEE;
+      --shadow-card: 0 2px 16px rgba(25, 31, 40, 0.04);
+      --shadow-float: 0 12px 32px rgba(25, 31, 40, 0.14);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      letter-spacing: -0.02em;
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gnb {
+      position: sticky; top: 0; z-index: 70; height: 56px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .gnb-inner {
+      max-width: 680px; height: 100%; margin: 0 auto; padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .gnb-inner.wide { max-width: 1120px; }
+    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+      color: #fff; font-weight: 800; font-size: 12.5px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-title { font-size: 15.5px; font-weight: 800; color: var(--text-1); }
+    .gnb-nav { display: flex; gap: 6px; }
+    .nav-btn {
+      border: none; background: transparent; padding: 7px 12px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 600; font-family: inherit; color: var(--text-2);
+      cursor: pointer; transition: 0.15s;
+    }
+    .nav-btn:hover { background: #F2F4F6; color: var(--text-1); }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary-text); font-weight: 700; }
+
+    .wrap { max-width: 680px; margin: 20px auto 80px; padding: 0 16px; }
+    .wrap.wide { max-width: 1120px; }
+
+    .card {
+      background: var(--surface); border-radius: 22px; padding: 24px;
+      box-shadow: var(--shadow-card); margin-bottom: 14px;
+    }
+    @media (max-width: 520px) { .card { padding: 20px 18px; border-radius: 18px; } }
+
+    .h1 { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.38; color: var(--text-1); }
+    .h2 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.4; color: var(--text-1); }
+    .sub { margin: 6px 0 0; font-size: 14px; color: var(--text-2); line-height: 1.55; }
+    .caption { font-size: 12.5px; color: var(--text-3); font-weight: 500; }
+
+    .btn {
+      border: none; border-radius: 14px; padding: 13px 20px; font-size: 15px; font-weight: 700;
+      font-family: inherit; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; white-space: nowrap;
+      transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-purple { background: var(--primary); color: #fff; }
+    .btn-purple:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-text); }
+    .btn-soft:hover:not(:disabled) { background: var(--primary-soft2); }
+    .btn-gray { background: var(--bg); color: var(--text-2); }
+    .btn-gray:hover:not(:disabled) { background: #E5E8EB; color: var(--text-1); }
+    .btn-red { background: var(--red-bg); color: var(--red); }
+    .btn-locked { background: #E5E8EB; color: #9CA3AF; cursor: not-allowed; }
+    .btn-locked:active { transform: none; }
+    .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    .input, .select, .textarea {
+      width: 100%; background: var(--surface-sub); border: 1.5px solid var(--line);
+      border-radius: 14px; padding: 13px 15px; font-size: 16px; font-family: inherit;
+      font-weight: 600; color: var(--text-1); outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .input::placeholder, .textarea::placeholder { color: #9CA3AF; font-weight: 400; font-size: 14.5px; }
+    .input:focus, .select:focus, .textarea:focus {
+      background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    .chip {
+      display: inline-flex; align-items: center; padding: 4px 10px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .chip-purple { background: var(--primary-soft); color: var(--primary-text); }
+    .chip-done { background: var(--green-bg); color: var(--green); }
+    .chip-todo { background: var(--orange-bg); color: var(--orange); }
+    .chip-amber { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid var(--amber-line); }
+    .chip-red { background: var(--red-bg); color: var(--red); }
+    .chip-gray { background: var(--bg); color: var(--text-2); }
+    .chip-locked { background: #E5E8EB; color: #8B95A1; }
+    .hidden { display: none !important; }
+
+    .search-row { display: flex; gap: 8px; margin-top: 16px; }
+    @media (max-width: 380px) { .search-row { flex-direction: column; } }
+
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    @media (max-width: 540px) { .guide-grid { grid-template-columns: 1fr; } }
+    .guide-box { background: var(--surface-sub); border-radius: 14px; padding: 14px 15px; }
+    .guide-box-title { font-size: 13.5px; font-weight: 800; color: var(--text-1); margin-bottom: 4px; }
+    .guide-box-desc { font-size: 12.5px; color: var(--text-2); line-height: 1.48; }
+
+    .demo-bar {
+      background: #FAF5FF; border: 1px solid #E9D5FF; border-radius: 16px;
+      padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px;
+    }
+    .demo-pill {
+      border: 1px solid #D8B4FE; background: #fff; color: var(--primary-text);
+      border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .task-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 15px 16px; border-radius: 16px; background: var(--surface-sub);
+      margin-top: 9px; transition: background 0.14s;
+    }
+    .task-item.actionable { cursor: pointer; }
+    .task-item.actionable:hover { background: var(--primary-soft); }
+    .task-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .task-dot {
+      width: 36px; height: 36px; border-radius: 11px; display: flex;
+      align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0;
+    }
+    .task-dot.todo { background: var(--primary-soft); color: var(--primary); }
+    .task-dot.done { background: var(--green-bg); color: var(--green); }
+    .task-name { font-size: 15px; font-weight: 700; color: var(--text-1); }
+    .task-meta { font-size: 12.5px; color: var(--text-3); margin-top: 1px; }
+
+    .bar-track { width: 100%; height: 8px; background: #E5E8EB; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #8B5CF6, #6D28D9); border-radius: 999px; transition: width 0.25s ease; }
+
+    /* 자가진단 설문 도입 안내 카드 및 리마인드 배너 */
+    .intro-highlight {
+      background: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%);
+      border: 1.5px solid #D8B4FE;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 18px 0 16px;
+    }
+    .intro-highlight-title {
+      font-size: 16px; font-weight: 800; color: var(--primary-text);
+      line-height: 1.48; margin: 0 0 6px;
+    }
+    .intro-highlight-desc {
+      font-size: 13.5px; color: var(--text-2); line-height: 1.6; margin: 0;
+    }
+    .intro-checklist {
+      background: var(--surface-sub); border-radius: 15px; padding: 14px 16px;
+      margin-bottom: 20px; display: flex; flex-direction: column; gap: 9px;
+      font-size: 13.5px; color: var(--text-2);
+    }
+    .intro-check-item { display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; }
+    .intro-check-dot {
+      width: 20px; height: 20px; border-radius: 6px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 11.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .rt-context-banner {
+      margin-top: 12px; padding: 11px 14px; border-radius: 13px;
+      background: #FAF5FF; border: 1px solid #E9D5FF;
+      font-size: 13px; font-weight: 700; color: var(--primary-text); line-height: 1.5;
+    }
+
+    .sticky-header {
+      position: sticky; top: 56px; z-index: 55;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-radius: 18px; padding: 13px 16px; margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(25, 31, 40, 0.06); border: 1px solid rgba(124, 58, 237, 0.16);
+    }
+    .scale-legend {
+      display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 10px; padding-top: 9px;
+      border-top: 1px solid var(--line); justify-content: space-between;
+      font-size: 11.5px; color: var(--text-2); font-weight: 600;
+    }
+    .scale-legend span b { color: var(--primary-text); margin-right: 2px; }
+
+    .q-card {
+      background: var(--surface); border-radius: 20px; padding: 20px 22px;
+      margin-bottom: 12px; box-shadow: var(--shadow-card);
+      border: 1.5px solid transparent; scroll-margin-top: 170px;
+    }
+    .q-card.answered { border-color: rgba(124, 58, 237, 0.22); }
+    .q-card.missing { border-color: var(--red); background: #FFF9F9; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; min-height: 22px; }
+    .q-no { font-size: 12.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 7px; }
+    .q-sel-txt { font-size: 12px; font-weight: 700; color: var(--primary-text); }
+    .q-body { margin: 0 0 18px; font-size: 15.5px; font-weight: 700; color: var(--text-1); line-height: 1.5; }
+    .likert-wrap { max-width: 460px; margin: 0 auto; }
+    .likert-circles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; justify-items: center; }
+    .c-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1.8px solid #D1D6DB;
+      background: var(--surface-sub); color: var(--text-2); font-size: 15px; font-weight: 800;
+      font-family: inherit; cursor: pointer; padding: 0; display: flex; align-items: center;
+      justify-content: center; transition: all 0.14s ease;
+    }
+    .c-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .c-btn.on {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+      transform: scale(1.06); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+    @media (max-width: 440px) {
+      .q-card { padding: 18px 15px; }
+      .c-btn { width: 36px; height: 36px; font-size: 13.5px; }
+    }
+    .likert-ends { display: flex; justify-content: space-between; margin-top: 8px; padding: 0 4px; font-size: 11.5px; color: var(--text-3); font-weight: 600; }
+
+    /* 다면평가 5단계 및 1~4순위 UI */
+    .step-bars { display: flex; gap: 6px; margin: 14px 0 20px; }
+    .step-bar-item { flex: 1; height: 5px; border-radius: 999px; background: #E5E8EB; }
+    .step-bar-item.on { background: var(--primary); }
+
+    .rank-board {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 540px) {
+      .rank-board { grid-template-columns: repeat(2, 1fr); }
+    }
+    .rank-slot {
+      background: var(--surface-sub); border: 1.5px dashed #D1D6DB;
+      border-radius: 13px; padding: 10px 11px; min-height: 62px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: 0.14s;
+    }
+    .rank-slot.filled { border-style: solid; border-color: #C4B5FD; background: #FAF5FF; cursor: pointer; }
+    .rank-slot.filled.slot-1 { border-color: var(--primary); background: var(--primary-soft); }
+    .rank-slot.filled.slot-4 { border-color: var(--amber-line); background: var(--amber-soft); }
+    .rank-slot-top { font-size: 11px; font-weight: 800; color: var(--text-3); display: flex; justify-content: space-between; align-items: center; }
+    .rank-slot.slot-1 .rank-slot-top { color: var(--primary-text); }
+    .rank-slot.slot-4 .rank-slot-top { color: var(--amber-dark); }
+    .rank-slot-val { font-size: 13.5px; font-weight: 800; color: var(--text-1); margin-top: 3px; }
+    .rank-slot-empty { font-size: 12.5px; font-weight: 600; color: #9CA3AF; margin-top: 3px; }
+
+    .choice-box {
+      padding: 16px 17px; border-radius: 16px; background: var(--surface-sub);
+      border: 1.8px solid transparent; margin-bottom: 10px; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 12px; transition: 0.14s;
+    }
+    .choice-box:hover { background: #F5F0FF; }
+    .choice-box.on { background: var(--primary-soft); border-color: var(--primary); }
+    .choice-box.on-mid { background: #FAF8FF; border-color: #A78BFA; }
+    .choice-box.on-least { background: var(--amber-soft); border-color: var(--amber-line); }
+    .choice-box.on-least:hover { background: #FFEDD5; }
+
+    .choice-mark {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid #C5CCD3;
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px; font-size: 12px; color: #fff; font-weight: 900;
+    }
+    .choice-box.on .choice-mark { background: var(--primary); border-color: var(--primary); }
+    .choice-box.on-mid .choice-mark { background: #7C3AED; border-color: #7C3AED; }
+    .choice-box.on-least .choice-mark { background: var(--amber-dark); border-color: var(--amber-dark); }
+    .choice-mark.sq { width: 21px; height: 21px; border-radius: 6px; margin-top: 2px; }
+    .choice-title { font-size: 15px; font-weight: 800; color: var(--text-1); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .choice-desc { font-size: 13px; color: var(--text-2); margin-top: 3px; line-height: 1.48; }
+
+    /* 어드민 전용 스타일 */
+    .raw-sheet-banner {
+      background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 65%, #7C3AED 100%);
+      color: #fff; border-radius: 20px; padding: 16px 22px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.24);
+    }
+    .btn-raw-sheet {
+      background: #FFFFFF; color: #4C1D95; border: none; border-radius: 13px;
+      padding: 11px 18px; font-size: 14px; font-weight: 800; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14); transition: transform 0.12s, background 0.15s;
+    }
+    .btn-raw-sheet:hover { background: #F5F3FF; transform: translateY(-1px); }
+
+    .mode-switch-card {
+      background: var(--surface); border-radius: 20px; padding: 16px 20px;
+      box-shadow: var(--shadow-card); margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      border: 1.5px solid var(--line);
+    }
+    .mode-switch-card.demo-active { border-color: #D8B4FE; background: #FDFBFF; }
+    .mode-pill-group {
+      display: inline-flex; background: var(--bg); padding: 4px; border-radius: 12px; gap: 4px;
+    }
+    .mode-pill-btn {
+      border: none; background: transparent; padding: 8px 14px; border-radius: 9px;
+      font-size: 13px; font-weight: 700; font-family: inherit; color: var(--text-2); cursor: pointer;
+    }
+    .mode-pill-btn.on-live { background: #fff; color: var(--green); box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
+    .mode-pill-btn.on-demo { background: #fff; color: var(--primary-text); box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 760px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { background: var(--surface); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow-card); }
+    .kpi-val { font-size: 23px; font-weight: 800; color: var(--text-1); margin-top: 4px; }
+
+    .seg-bar { display: flex; gap: 5px; background: #E5E8EB; padding: 5px; border-radius: 14px; overflow-x: auto; margin-bottom: 14px; }
+    .seg-item {
+      border: none; background: transparent; padding: 9px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; font-family: inherit; color: var(--text-2); cursor: pointer; white-space: nowrap;
+    }
+    .seg-item.active { background: #fff; color: var(--text-1); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    .table-box { overflow-x: auto; }
+    table.adm-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.adm-tbl th {
+      text-align: left; padding: 11px 10px; color: var(--text-3); font-weight: 700;
+      font-size: 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    table.adm-tbl td { padding: 12px 10px; border-bottom: 1px solid #F2F4F6; vertical-align: middle; }
+    table.adm-tbl tr:hover td { background: var(--surface-sub); }
+    .nowrap { white-space: nowrap; }
+
+    .assign-chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px;
+      border-radius: 10px; border: 1.5px solid var(--line); background: #fff;
+      font-size: 13px; font-weight: 700; color: var(--text-2); cursor: pointer; margin: 3px;
+    }
+    .assign-chip.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-text); }
+
+    .locked-placeholder {
+      background: var(--surface-sub); border: 1.5px dashed #D1D6DB;
+      border-radius: 18px; padding: 32px 20px; text-align: center;
+    }
+    .seg-item.seg-locked {
+      color: #9CA3AF; opacity: 0.85;
+    }
+    .crit-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;
+    }
+    @media (max-width: 860px) { .crit-grid { grid-template-columns: 1fr; } }
+    .crit-box {
+      background: var(--surface-sub); border: 1.5px solid var(--line);
+      border-radius: 18px; padding: 18px;
+    }
+    .crit-box-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .crit-box-title { font-size: 14.5px; font-weight: 800; color: var(--text-1); }
+    .crit-box-desc { font-size: 12.5px; color: var(--text-2); margin-bottom: 12px; line-height: 1.5; }
+    .crit-fields {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px;
+    }
+    .crit-field label {
+      display: block; font-size: 12px; font-weight: 700; color: var(--text-2); margin-bottom: 5px;
+    }
+    .crit-input {
+      width: 100%; background: #fff; border: 1.5px solid var(--line);
+      border-radius: 11px; padding: 9px 11px; font-size: 14px; font-weight: 700;
+      font-family: inherit; color: var(--text-1); outline: none;
+    }
+    .crit-input::placeholder { color: #B0B8C1; font-weight: 500; font-size: 12.5px; }
+    .crit-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12); }
+    .crit-input:disabled { background: #EEF0F3; color: #9CA3AF; cursor: not-allowed; }
+    .crit-chk-row {
+      display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700;
+      color: var(--text-1); cursor: pointer; user-select: none; margin: 4px 0;
+    }
+    .crit-chk-row input[type="checkbox"] {
+      width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer;
+    }
+    .sec-banner {
+      background: var(--primary-soft); color: #3B0764; font-weight: 800; font-size: 14px;
+      padding: 10px 15px; border-radius: 12px; margin: 22px 0 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .sum-kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .sum-kpi {
+      background: var(--surface-sub); border: 1px solid var(--line);
+      border-radius: 14px; padding: 13px 15px;
+    }
+    .sum-kpi-lbl { font-size: 11.5px; color: var(--text-3); font-weight: 700; }
+    .sum-kpi-val { font-size: 15.5px; font-weight: 800; color: var(--text-1); margin-top: 4px; line-height: 1.4; }
+
+    .top-loader {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #A855F7, #6D28D9); z-index: 300; transition: width 0.25s;
+    }
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: rgba(25, 31, 40, 0.92); color: #fff; padding: 12px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-float); z-index: 9999;
+      opacity: 0; pointer-events: none; transition: 0.2s ease; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div id="topLoader" class="top-loader"></div>
+  <div id="toast" class="toast"></div>
+
+  <header class="gnb">
+    <div id="gnbInner" class="gnb-inner">
+      <div class="brand" onclick="goHome(false)">
+        <div class="brand-mark">RT</div>
+        <span class="brand-title">RT 7기 역량진단</span>
+      </div>
+      <div class="gnb-nav">
+        <button id="navHome" class="nav-btn active" onclick="goHome(false)">내 현황</button>
+        <button id="navAdmin" class="nav-btn" onclick="openAdmin()">관리자</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainWrap" class="wrap">
+
+    <!-- ===================================================================
+         [VIEW 1] 응시자 포털 (기본 = RT 7기 21명 실전 모드)
+         =================================================================== -->
+    <section id="viewPortal">
+      <div id="gasUrlSetupNotice" class="card hidden" style="border:1.5px solid var(--red); background:#FFF9FA;">
+        <span class="chip chip-red" style="margin-bottom:8px;">GitHub Pages 초기 연결 안내</span>
+        <h2 class="h2" style="margin-bottom:6px;">Google Apps Script 웹 앱 URL을 연결해 주세요</h2>
+        <p class="sub" style="margin:0; font-size:13.5px;">
+          <code>index.html</code> 최상단(12번째 줄)의 <code>window.GAS_WEB_APP_URL</code>에
+          Apps Script에서 배포한 웹 앱 주소(<code>https://script.google.com/macros/s/.../exec</code>)를 입력하고 저장하면 즉시 연결됩니다.
+        </p>
+      </div>
+      <div id="demoQuickBar" class="demo-bar hidden">
+        <div>
+          <strong style="color:var(--primary-text);">포털 예시 체험 모드(A~Z) 활성화 중</strong>
+          <span style="color:var(--text-2); margin-left:4px;">관리자 탭에서 실전 모드로 전환할 수 있습니다.</span>
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button type="button" class="demo-pill" onclick="quickLookup('A')">A (완료)</button>
+          <button type="button" class="demo-pill" onclick="quickLookup('C')">C (진행중)</button>
+          <button type="button" class="demo-pill" onclick="quickLookup('G')">G (미응답)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="chip chip-purple" style="margin-bottom:10px;">RT 7기 성과관리팀</span>
+        <h1 class="h1">이름을 입력해 참여 현황을 확인하세요</h1>
+        <p class="sub">진행해야 할 검사와 제출 완료 내역을 확인하고 바로 응시할 수 있습니다.</p>
+
+        <div class="search-row">
+          <input type="text" id="nameInput" class="input" placeholder="실명 입력 (예: 정원)" onkeydown="if(event.key==='Enter') lookupMember(true)" />
+          <button id="btnLookup" class="btn btn-purple" style="min-width:96px;" onclick="lookupMember(true)">조회</button>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-box">
+            <div class="guide-box-title">1. 역량모델링 자가진단</div>
+            <div class="guide-box-desc">RT 안에서 활동하는 본인의 모습을 떠올리며 1~7점 척도로 응답합니다. (60문항 · 1회 제출)</div>
+          </div>
+          <div class="guide-box">
+            <div class="guide-box-title">2. 동료 다면평가</div>
+            <div class="guide-box-desc">배정된 동료별로 역량 1~4순위와 잘·덜 드러난 행동 키워드, 잘 드러난 장면을 작성합니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="portalStatusArea" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <div>
+              <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px; flex-wrap:wrap;">
+                <span id="userTeamChip" class="chip chip-purple"></span>
+                <span id="userRoleChip" class="chip chip-gray"></span>
+              </div>
+              <h2 class="h1" id="userStatusHeading"></h2>
+            </div>
+            <button class="btn btn-gray btn-sm" onclick="lookupMember(true)">새로고침</button>
+          </div>
+          <div style="margin-top:16px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;">
+              <span style="color:var(--text-2);">진행 현황</span>
+              <span id="userPctLabel" style="color:var(--primary);"></span>
+            </div>
+            <div class="bar-track"><div id="userProgBar" class="bar-fill" style="width:0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="h2">남은 검사 <span id="todoCnt" style="color:var(--primary);">0</span></h3>
+          <div id="todoList"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="h2">완료한 검사 <span id="doneCnt" style="color:var(--green);">0</span></h3>
+          <div id="doneList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         [VIEW 2] 역량모델링 자가진단 (설문 도입 전 인트로 안내 + 60문항)
+         =================================================================== -->
+    <section id="viewSelf" class="hidden">
+
+      <!-- [설문 도입 전 안내 카드] -->
+      <div id="selfIntroBox" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span id="selfIntroMemberBadge" class="chip chip-purple"></span>
+          <button class="btn btn-gray btn-sm" onclick="goHome(false)">나가기</button>
+        </div>
+
+        <div class="caption" style="color:var(--primary); font-weight:800; margin-bottom:4px;">응답 전 안내</div>
+        <h2 class="h1">역량모델링 자가진단을 시작합니다</h2>
+
+        <div class="intro-highlight">
+          <p class="intro-highlight-title">모든 문항은 ‘RT 안에서 활동하는 나의 모습’을 상상하며 응답해 주세요.</p>
+          <p class="intro-highlight-desc">
+            일상이나 다른 조직에서의 모습이 아닌, <strong>RT 정기 세션·팀 회의·워크숍·미션 등 실제 RT 활동 맥락 속에서의 내 생각과 행동</strong>을 떠올리며 가장 가까운 점수를 선택해 주시기 바랍니다.
+          </p>
+        </div>
+
+        <div class="intro-checklist">
+          <div class="intro-check-item">
+            <div class="intro-check-dot">1</div>
+            <div>총 <strong>60문항(1~7점 척도)</strong>으로 구성되어 있으며 약 8~10분 정도 소요됩니다.</div>
+          </div>
+          <div class="intro-check-item">
+            <div class="intro-check-dot">2</div>
+            <div>정답이나 이상적인 기준이 아닌, <strong>솔직한 현재의 내 생각과 경험</strong>을 기준으로 답해 주세요.</div>
+          </div>
+          <div class="intro-check-item">
+            <div class="intro-check-dot">3</div>
+            <div>선택한 응답은 브라우저에 <strong>자동 임시저장</strong>되어 중간에 나가도 이어서 진행할 수 있습니다.</div>
+          </div>
+        </div>
+
+        <button id="btnStartSelfQuestions" type="button" class="btn btn-purple btn-full" onclick="startSelfQuestions()">
+          안내를 확인했어요 · 진단 시작하기
+        </button>
+      </div>
+
+      <!-- [실제 60문항 응답 영역] -->
+      <div id="selfSurveyBox" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span id="selfMemberBadge" class="chip chip-purple"></span>
+            <button class="btn btn-gray btn-sm" onclick="goHome(false)">나가기</button>
+          </div>
+          <h2 class="h1">역량모델링 자가진단</h2>
+          <p class="sub">이상적인 모습이 아니라 평소 생각과 실제 경험에 가장 가까운 점수를 선택해 주세요. (자동 임시저장)</p>
+          <div class="rt-context-banner">
+            💡 모든 문항은 <strong>RT 안에서 활동하는 본인의 모습</strong>을 상상하며 응답해 주세요.
+          </div>
+        </div>
+
+        <div class="sticky-header">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:800;">
+            <span id="selfPageLabel">1 / 4 페이지</span>
+            <span id="selfDoneLabel" style="color:var(--primary);">0 / 60 완료</span>
+          </div>
+          <div class="bar-track" style="margin-top:8px; height:6px;">
+            <div id="selfBarFill" class="bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="scale-legend">
+            <span><b>1</b>전혀 그렇지 않다</span>
+            <span><b>2</b>그렇지 않다</span>
+            <span><b>3</b>약간 그렇지 않다</span>
+            <span><b>4</b>보통이다</span>
+            <span><b>5</b>약간 그렇다</span>
+            <span><b>6</b>그렇다</span>
+            <span><b>7</b>매우 그렇다</span>
+          </div>
+        </div>
+
+        <div id="selfQList"></div>
+
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px;">
+          <button id="btnPrevPage" class="btn btn-gray" onclick="moveSelfPage(-1)">이전</button>
+          <span id="selfRangeLabel" class="caption" style="font-weight:700;">1 ~ 15번</span>
+          <button id="btnNextPage" class="btn btn-purple" onclick="moveSelfPage(1)">다음 페이지</button>
+          <button id="btnSubmitSelf" class="btn btn-purple hidden" onclick="submitSelf()">최종 제출하기</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         [VIEW 3] 다면평가 | ㅇㅇㅇ (5단계: 대상 → 1~4순위 → 1순위 키워드 → 4순위 키워드 → 1순위만 서술형)
+         =================================================================== -->
+    <section id="viewPeer" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="chip chip-purple">다면평가 | <span id="peerHeaderName"></span></span>
+          <button class="btn btn-gray btn-sm" onclick="goHome(false)">나가기</button>
+        </div>
+
+        <div id="peerStepBars" class="step-bars">
+          <div id="sBar1" class="step-bar-item on"></div>
+          <div id="sBar2" class="step-bar-item"></div>
+          <div id="sBar3" class="step-bar-item"></div>
+          <div id="sBar4" class="step-bar-item"></div>
+          <div id="sBar5" class="step-bar-item"></div>
+        </div>
+
+        <!-- STEP 1: 평가 대상 선택 -->
+        <div id="pStep1">
+          <div class="caption" style="color:var(--primary); font-weight:700; margin-bottom:4px;">1 / 5 · 평가 대상 선택</div>
+          <h2 class="h1">이번에 평가할 사람은 누구인가요?</h2>
+          <p class="sub" id="peerStep1Guide" style="margin-bottom:16px;"></p>
+
+          <select id="peerTargetSelect" class="select" onchange="onPeerTargetChange()"></select>
+          <div id="peerDupWarn" class="hidden" style="margin-top:10px; padding:12px 14px; border-radius:12px; background:var(--orange-bg); color:var(--orange); font-size:13px; font-weight:700;">
+            이미 평가를 제출한 대상입니다. 추가 평가를 남기려는 경우에만 진행해 주세요.
+          </div>
+
+          <div style="margin-top:22px;">
+            <button class="btn btn-purple btn-full" onclick="goPeerStep(2)">다음</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: 4가지 역량 1~4순위 지정 -->
+        <div id="pStep2" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <span id="pStep2Target" class="chip chip-gray"></span>
+            <button type="button" class="btn btn-gray btn-sm" style="padding:5px 10px; font-size:12px;" onclick="resetPeerRanks()">순위 초기화</button>
+          </div>
+          <div class="caption" style="color:var(--primary); font-weight:700; margin-bottom:4px;">2 / 5 · 역량 1~4순위 선택</div>
+          <h2 class="h1">함께 활동하며 잘 드러난 순서대로 1~4순위를 매겨 주세요</h2>
+          <p class="sub" style="margin-bottom:14px;">순서대로 누르면 <strong>1순위(가장 잘 드러남)</strong>부터 <strong>4순위(가장 덜 드러남)</strong>까지 지정됩니다. 이미 선택한 역량을 다시 누르면 해제됩니다.</p>
+
+          <div id="peerRankBoard" class="rank-board"></div>
+          <div id="peerCompList"></div>
+
+          <div style="display:flex; gap:8px; margin-top:20px;">
+            <button class="btn btn-gray" style="flex:1;" onclick="goPeerStep(1)">이전</button>
+            <button class="btn btn-purple" style="flex:2;" onclick="goPeerStep(3)">다음</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: 가장 잘 드러난 역량(1순위) 행동 키워드 선택 -->
+        <div id="pStep3" class="hidden">
+          <div style="background:var(--primary-soft); border:1px solid #D8B4FE; padding:14px 16px; border-radius:14px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:800; color:var(--primary-text);" id="pStep3Target"></span>
+              <span class="chip chip-purple" style="background:#fff;">1순위 · 가장 잘 드러난 역량</span>
+            </div>
+            <div style="font-size:16.5px; font-weight:800; color:var(--text-1); margin-top:5px;" id="pStep3Comp"></div>
+            <div style="font-size:13px; color:var(--text-2); margin-top:2px;" id="pStep3Def"></div>
+          </div>
+
+          <div class="caption" style="color:var(--primary); font-weight:700; margin-bottom:4px;">3 / 5 · 잘 드러난 역량(1순위) 키워드 선택 (복수 선택 가능)</div>
+          <h2 class="h1" id="pStep3Heading">어떤 행동이 잘 드러났나요?</h2>
+          <p class="sub" style="margin-bottom:14px;">실제로 관찰한 행동에 해당하는 키워드를 1개 이상 모두 골라 주세요.</p>
+
+          <div id="peerBestKwList"></div>
+
+          <div style="display:flex; gap:8px; margin-top:20px;">
+            <button class="btn btn-gray" style="flex:1;" onclick="goPeerStep(2)">이전</button>
+            <button class="btn btn-purple" style="flex:2;" onclick="goPeerStep(4)">다음</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: 가장 덜 드러난 역량(4순위) 행동 키워드 선택 -->
+        <div id="pStep4" class="hidden">
+          <div style="background:var(--amber-soft); border:1px solid var(--amber-line); padding:14px 16px; border-radius:14px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:800; color:var(--amber-dark);" id="pStep4Target"></span>
+              <span class="chip chip-amber" style="background:#fff;">4순위 · 가장 덜 드러난 역량</span>
+            </div>
+            <div style="font-size:16.5px; font-weight:800; color:var(--text-1); margin-top:5px;" id="pStep4Comp"></div>
+            <div style="font-size:13px; color:var(--text-2); margin-top:2px;" id="pStep4Def"></div>
+          </div>
+
+          <div class="caption" style="color:var(--amber-dark); font-weight:700; margin-bottom:4px;">4 / 5 · 덜 드러난 역량(4순위) 키워드 선택 (복수 선택 가능)</div>
+          <h2 class="h1" id="pStep4Heading">상대적으로 덜 드러난 행동은 무엇인가요?</h2>
+          <p class="sub" style="margin-bottom:14px;">함께 활동하며 상대적으로 덜 관찰되었거나 보완되면 좋을 키워드를 1개 이상 골라 주세요. (4순위 역량은 별도 서술형 질문이 없습니다)</p>
+
+          <div id="peerLeastKwList"></div>
+
+          <div style="display:flex; gap:8px; margin-top:20px;">
+            <button class="btn btn-gray" style="flex:1;" onclick="goPeerStep(3)">이전</button>
+            <button class="btn btn-purple" style="flex:2;" onclick="goPeerStep(5)">다음</button>
+          </div>
+        </div>
+
+        <!-- STEP 5: 잘 드러난 역량(1순위)에 대해서만 서술형 행동 사례 작성 -->
+        <div id="pStep5" class="hidden">
+          <div style="background:var(--surface-sub); border:1px solid var(--line); padding:14px 16px; border-radius:14px; margin-bottom:16px; font-size:13px; color:var(--text-2); line-height:1.6;">
+            <div><strong style="color:var(--text-1);">평가 대상:</strong> <span id="pStep5Target"></span></div>
+            <div><strong style="color:var(--text-1);">선택 순위:</strong> <span id="pStep5Ranks"></span></div>
+            <div><strong style="color:var(--primary-text);">잘 드러남(1순위):</strong> <span id="pStep5BestSummary"></span></div>
+            <div><strong style="color:var(--amber-dark);">덜 드러남(4순위):</strong> <span id="pStep5LeastSummary"></span></div>
+          </div>
+
+          <div class="caption" style="color:var(--primary); font-weight:700; margin-bottom:4px;">5 / 5 · 잘 드러난 역량(1순위) 구체적 행동 사례</div>
+          <h2 class="h1" id="pStep5Heading">1순위로 선택한 역량과 키워드가 잘 드러난 장면을 적어 주세요</h2>
+          <p class="sub" style="margin-bottom:12px;"><strong>가장 잘 드러난 역량(1순위)에 대해서만 작성합니다.</strong> 함께 활동한 상황과 그때 관찰한 말·행동을 구체적으로 작성해 주세요.</p>
+
+          <textarea id="peerEpisodeInput" class="textarea" rows="6" oninput="updateEpisodeCount()" placeholder="예: 정기 세션 조별 논의에서 의견이 엇갈릴 때, 각자의 발언을 먼저 요약해 의도가 맞는지 확인한 뒤 공통점을 묶어 정리해 주었습니다."></textarea>
+          <div style="text-align:right; margin-top:5px;" class="caption" id="epCharCount">0자 (최소 10자)</div>
+
+          <div style="display:flex; gap:8px; margin-top:16px;">
+            <button class="btn btn-gray" style="flex:1;" onclick="goPeerStep(4)">이전</button>
+            <button id="btnSubmitPeer" class="btn btn-purple" style="flex:2;" onclick="submitPeer()">제출하기</button>
+          </div>
+        </div>
+
+        <!-- 완료 화면 -->
+        <div id="pStepDone" class="hidden" style="text-align:center; padding:16px 6px 6px;">
+          <div style="width:52px; height:52px; border-radius:16px; background:var(--green-bg); color:var(--green); font-size:24px; font-weight:900; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">✓</div>
+          <h2 class="h1">평가를 저장했어요</h2>
+          <p class="sub" id="peerDoneDesc" style="margin-bottom:22px;"></p>
+
+          <div style="display:flex; flex-direction:column; gap:8px; max-width:320px; margin:0 auto;">
+            <button id="btnNextPeer" class="btn btn-purple btn-full" onclick="openPeer('')">다른 응답 제출 (다음 사람 평가)</button>
+            <button class="btn btn-gray btn-full" onclick="goHome(true)">내 현황으로 돌아가기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         [VIEW 4] 성과관리팀 어드민 대시보드 (운영 관리 전용 · 기준 입력 전 분석 잠금)
+         =================================================================== -->
+    <section id="viewAdmin" class="hidden">
+      <div id="admLoginCard" class="card" style="max-width:400px; margin:24px auto;">
+        <span class="chip chip-purple" style="margin-bottom:8px;">성과관리팀 전용</span>
+        <h2 class="h1">관리자 로그인</h2>
+        <p class="sub" style="margin-bottom:16px;">실전 데이터(RT 7기)와 예시 샌드박스(A~Z)를 분리하여 열람·관리합니다.</p>
+        <input type="password" id="admPwInput" class="input" placeholder="관리자 비밀번호 입력" onkeydown="if(event.key==='Enter') loginAdmin()" />
+        <button id="btnAdmLogin" class="btn btn-purple btn-full" style="margin-top:10px;" onclick="loginAdmin()">접속하기</button>
+      </div>
+
+      <div id="admMain" class="hidden">
+        <!-- 최상단 고정: 원본 구글 스프레드시트 바로가기 강조 배너 -->
+        <div class="raw-sheet-banner">
+          <div>
+            <div style="font-size:12px; font-weight:700; opacity:0.88;">RT 7기 통합 데이터베이스 연결됨</div>
+            <div style="font-size:17px; font-weight:800; margin-top:2px;">원본 응답 기록 및 전체 시트 데이터</div>
+          </div>
+          <a id="admSheetTopBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-raw-sheet">📂 원본 구글 스프레드시트 열기 ↗</a>
+        </div>
+
+        <!-- 독립 모드 컨트롤 바 -->
+        <div id="admModeCard" class="mode-switch-card">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--text-3); margin-bottom:5px;">어드민 데이터 열람 뷰 선택 (응시자 화면과 독립 전환)</div>
+            <div class="mode-pill-group">
+              <button type="button" id="viewBtnLive" class="mode-pill-btn on-live" onclick="switchAdminViewMode('LIVE')">🟢 실전 데이터 (RT 7기 21명)</button>
+              <button type="button" id="viewBtnDemo" class="mode-pill-btn" onclick="switchAdminViewMode('DEMO')">🧪 예시 샌드박스 (A~Z 26명)</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="portalModeStatusChip" class="chip chip-done">현재 응시자 포털: 실전 모드</span>
+            <button type="button" class="btn btn-gray btn-sm" onclick="setAdmTab(3)">포털 모드 · 사전테스트 설정</button>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:18px 22px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h2 class="h1" style="font-size:19px;" id="admHeaderTitle">RT 7기 실전 통합 어드민</h2>
+              <span id="admAnalysisStatusChip" class="chip chip-locked">분석 기준 미입력 (리포트 잠김)</span>
+            </div>
+            <p class="caption" style="margin:3px 0 0;" id="admHeaderSub">실전 시트 기준 실시간 제출 현황 집계</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <a id="admSheetUrl" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm" style="text-decoration:none;">📂 원본 시트</a>
+            <button class="btn btn-soft btn-sm" onclick="copyIncompleteList()">미완료 명단 복사</button>
+            <button class="btn btn-purple btn-sm" onclick="refreshAdmin()">🔄 새로고침</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="caption">전체 완료 인원</div><div class="kpi-val" id="kAll">-</div></div>
+          <div class="kpi-card"><div class="caption">자가진단 제출</div><div class="kpi-val" id="kSelf">-</div></div>
+          <div class="kpi-card"><div class="caption">다면평가 진척도</div><div class="kpi-val" id="kPeerProg">-</div></div>
+          <div class="kpi-card"><div class="caption">유효 다면평가 건수</div><div class="kpi-val" id="kPeerCnt">-</div></div>
+        </div>
+
+        <div class="seg-bar">
+          <button id="aTab1" class="seg-item active" onclick="setAdmTab(1)">① 제출 현황판</button>
+          <button id="aTab2" class="seg-item" onclick="setAdmTab(2)">② 제출 시각 로그</button>
+          <button id="aTab3" class="seg-item" onclick="setAdmTab(3)">③ 배정 · 모드 관리</button>
+          <button id="aTab4" class="seg-item" onclick="setAdmTab(4)">④ 분석 기준 설정</button>
+          <button id="aTab5" class="seg-item seg-locked" onclick="setAdmTab(5)">🔒 ⑤ 개인별 분석 결과</button>
+          <button id="aTab6" class="seg-item seg-locked" onclick="setAdmTab(6)">🔒 ⑥ 집단 비교 결과</button>
+        </div>
+
+        <!-- 탭 1: 제출 현황판 (분석 기준 입력 전까지 리포트 보기 회색 잠금) -->
+        <div id="aPanel1" class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="fTeam" class="select" style="max-width:150px; padding:9px 12px; font-size:13.5px;" onchange="renderMatrix()">
+                <option value="ALL">전체 팀</option>
+                <option value="기획컨텐츠팀">기획컨텐츠팀</option>
+                <option value="경력개발팀">경력개발팀</option>
+                <option value="성과관리팀">성과관리팀</option>
+                <option value="조직문화팀">조직문화팀</option>
+              </select>
+              <select id="fRole" class="select" style="max-width:140px; padding:9px 12px; font-size:13.5px;" onchange="renderMatrix()">
+                <option value="ALL">전체 구분</option>
+                <option value="시니어">시니어 (팀장단)</option>
+                <option value="주니어">주니어 (팀원)</option>
+              </select>
+              <select id="fDone" class="select" style="max-width:160px; padding:9px 12px; font-size:13.5px;" onchange="renderMatrix()">
+                <option value="ALL">전체 상태</option>
+                <option value="TODO">미완료 항목 있음</option>
+                <option value="DONE">전체 완료</option>
+              </select>
+            </div>
+            <span id="matrixReportNotice" class="caption">※ 개인별 리포트 [보기]는 ④ 분석 기준 설정에서 기준 수치 입력 후 활성화됩니다.</span>
+          </div>
+          <div class="table-box">
+            <table class="adm-tbl">
+              <thead>
+                <tr>
+                  <th>이름</th><th>소속 · 직책</th><th>자가진단</th><th>자가진단 시각</th>
+                  <th>다면평가</th><th>미평가 대상</th><th>중복</th><th>리포트</th>
+                </tr>
+              </thead>
+              <tbody id="matrixTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 탭 2: 실시간 제출 시각 로그 -->
+        <div id="aPanel2" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <h3 class="h2">실시간 제출 타임스탬프</h3>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="fLogQ" class="input" style="max-width:150px; padding:8px 12px; font-size:13.5px;" placeholder="이름 검색" oninput="renderLogs()" />
+              <select id="fLogType" class="select" style="max-width:130px; padding:8px 12px; font-size:13.5px;" onchange="renderLogs()">
+                <option value="ALL">전체 종류</option>
+                <option value="자가진단">자가진단</option>
+                <option value="다면평가">다면평가</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-box">
+            <table class="adm-tbl">
+              <thead>
+                <tr>
+                  <th>제출 시각</th><th>종류</th><th>제출자</th><th>대상자</th><th>순위 · 키워드 및 1순위 행동 사례</th><th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="logTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 탭 3: 배정 · 모드 · 사전테스트 관리 -->
+        <div id="aPanel3" class="card hidden">
+          <div style="background:var(--surface-sub); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:20px;">
+            <h3 class="h2" style="font-size:15.5px; margin-bottom:6px;">포털 운영 모드 및 사전테스트 관리</h3>
+            <p class="caption" style="margin:0 0 14px;">실전 데이터와 예시(A~Z) 데이터는 서로 다른 시트에 분리 저장되어 모드를 전환해도 데이터가 지워지지 않습니다.</p>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--line);">
+              <div>
+                <div style="font-size:14px; font-weight:700;" id="portalModeDescTitle">응시자 포털: 실전 모드 (RT 7기 21명)</div>
+                <div class="caption">부원들이 본인 실명으로 접속해 사전테스트 및 본 검사를 진행합니다.</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" id="btnPortalSetLive" class="btn btn-purple btn-sm" onclick="changePortalMode('LIVE')">포털 실전 모드 켜기</button>
+                <button type="button" id="btnPortalSetDemo" class="btn btn-gray btn-sm" onclick="changePortalMode('DEMO')">포털 예시(A~Z) 체험 켜기</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:14px;">
+              <div>
+                <div style="font-size:14px; font-weight:700;">사전테스트 응답 초기화 (실전 시트 전용)</div>
+                <div class="caption">21명 다면평가 배정 명단은 그대로 유지하고, 사전테스트 동안 제출한 응답 데이터만 비웁니다.</div>
+              </div>
+              <button type="button" class="btn btn-red btn-sm" onclick="clearLivePretestResponses()">테스트 응답만 비우기 (배정 유지)</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div>
+              <h3 class="h2" id="assignSectionTitle">다면평가 대상 배정 편집</h3>
+              <p class="caption" style="margin:2px 0 0;">평가자를 선택한 뒤 평가할 동료를 클릭해 켜고 끌 수 있습니다.</p>
+            </div>
+            <button class="btn btn-gray btn-sm" onclick="resetCurrentModeRoster()">기본 배정으로 초기화</button>
+          </div>
+
+          <div style="background:var(--surface-sub); padding:16px; border-radius:16px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <select id="assignEvSel" class="select" style="max-width:240px; background:#fff; padding:9px 12px; font-size:14px;" onchange="loadAssignChips()"></select>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-gray btn-sm" onclick="presetAssign('TEAM')">같은 팀원 선택</button>
+                <button class="btn btn-gray btn-sm" onclick="presetAssign('SENIORS')">+ 시니어 추가</button>
+                <button class="btn btn-purple btn-sm" onclick="saveSingleAssign()">이 부원 배정 저장</button>
+              </div>
+            </div>
+            <div id="assignChipArea"></div>
+          </div>
+
+          <details>
+            <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--text-2);">텍스트로 명단 일괄 편집 (이름 | 구분 | 소속팀 | 평가대상1, 평가대상2)</summary>
+            <textarea id="rawRosterInput" class="textarea" rows="10" style="margin-top:10px; font-family:monospace; font-size:13px;"></textarea>
+            <div style="margin-top:8px; text-align:right;">
+              <button class="btn btn-purple btn-sm" onclick="saveBulkRoster()">전체 명단 저장</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- 탭 4: 분석 기준 수치 상세 입력 및 분석 시작 컨트롤 -->
+        <div id="aPanel4" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--line);">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="h2">분석 기준 데이터 상세 설정</h3>
+                <span id="critPanelStatusChip" class="chip chip-locked">기준 미입력 · 잠금 상태</span>
+              </div>
+              <p class="sub" style="margin-top:4px;" id="critPanelSubDesc">
+                아래 1~8번 항목의 기준 숫자를 직접 입력한 뒤 <strong>[기준 저장 및 분석 시작]</strong>을 눌러야 개인별·집단별 결과 분석이 활성화됩니다.
+              </p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="fillExampleCriteriaForm()">예시 기준값 자동 채우기</button>
+              <button type="button" class="btn btn-gray btn-sm" onclick="clearCriteriaFormInputs()">입력칸 비우기</button>
+              <button type="button" id="btnResetCriteriaLock" class="btn btn-red btn-sm hidden" onclick="resetSavedCriteriaLock()">기준 초기화 (다시 잠금)</button>
+            </div>
+          </div>
+
+          <div class="crit-grid">
+            <!-- 1. 인식-실행 유형 -->
+            <div class="crit-box">
+              <div class="crit-box-head">
+                <span class="crit-box-title">1. 인식-실행 유형 구분 기준</span>
+                <span class="chip chip-purple">필수</span>
+              </div>
+              <div class="crit-box-desc">
+                인식−실행 ≥ 격차기준 → <strong>인식우위</strong> / 실행−인식 ≥ 격차기준 → <strong>실행우위</strong><br/>
+                |차이| &lt; 격차기준일 때 인식·실행 모두 기준점 이상이면 <strong>체화·일치</strong>, 하나라도 미만이면 <strong>기반구축</strong>
+              </div>
+              <div class="crit-fields">
+                <div class="crit-field">
+                  <label for="c_ae_gapCut">우위 판정 격차 (|인식−실행| ≥)</label>
+                  <input type="number" step="0.01" id="c_ae_gapCut" class="crit-input" placeholder="예: 1.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_ae_awareBase">체화·일치 최소 인식 (≥)</label>
+                  <input type="number" step="0.01" id="c_ae_awareBase" class="crit-input" placeholder="예: 5.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_ae_execBase">체화·일치 최소 실행 (≥)</label>
+                  <input type="number" step="0.01" id="c_ae_execBase" class="crit-input" placeholder="예: 5.00" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. 라운드 도달 -->
+            <div class="crit-box">
+              <div class="crit-box-head">
+                <span class="crit-box-title">2. 라운드 도달 및 예외 표기 기준</span>
+                <span class="chip chip-purple">필수</span>
+              </div>
+              <div class="crit-box-desc">
+                R1·R2·R3 각각 기준점 이상이면 충족. 하위 라운드 중 하나라도 미달인데 상위 라운드가 기준점 이상이면 지정한 <strong>예외 라벨</strong>로 표기합니다.
+              </div>
+              <div class="crit-fields">
+                <div class="crit-field">
+                  <label for="c_rd_r1Cut">R1(개인) 충족 기준 (≥)</label>
+                  <input type="number" step="0.01" id="c_rd_r1Cut" class="crit-input" placeholder="예: 5.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_rd_r2Cut">R2(팀) 충족 기준 (≥)</label>
+                  <input type="number" step="0.01" id="c_rd_r2Cut" class="crit-input" placeholder="예: 5.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_rd_r3Cut">R3(RT전체) 충족 기준 (≥)</label>
+                  <input type="number" step="0.01" id="c_rd_r3Cut" class="crit-input" placeholder="예: 5.00" />
+                </div>
+              </div>
+              <div class="crit-field" style="margin-top:10px;">
+                <label for="c_rd_exLabel">하위 미달 · 상위 도달 시 예외 라벨 문구</label>
+                <input type="text" id="c_rd_exLabel" class="crit-input" placeholder="예: 예외 (상위 라운드 도달·하위 미달)" />
+              </div>
+            </div>
+
+            <!-- 3. 인식-실행 문장 구간 -->
+            <div class="crit-box">
+              <div class="crit-box-head">
+                <span class="crit-box-title">3. 인식-실행 유형별 세부 문장 구간</span>
+                <span class="chip chip-purple">필수</span>
+              </div>
+              <div class="crit-box-desc">
+                1번에서 판정된 4가지 유형 내부에서 점수 수준별로 세부 해석 구간을 나눌 기준점입니다.
+              </div>
+              <div class="crit-fields">
+                <div class="crit-field">
+                  <label for="c_bd_embodiedHigh">[체화·일치] 실행 상위 (≥)</label>
+                  <input type="number" step="0.01" id="c_bd_embodiedHigh" class="crit-input" placeholder="예: 6.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_bd_awareHigh">[인식우위] 인식 상위 (≥)</label>
+                  <input type="number" step="0.01" id="c_bd_awareHigh" class="crit-input" placeholder="예: 6.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_bd_awareMid">[인식우위] 인식 중위 하한 (≥)</label>
+                  <input type="number" step="0.01" id="c_bd_awareMid" class="crit-input" placeholder="예: 5.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_bd_execHigh">[실행우위] 실행 상위 (≥)</label>
+                  <input type="number" step="0.01" id="c_bd_execHigh" class="crit-input" placeholder="예: 5.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_bd_baseAware">[기반구축] 인식 구분점 (≥)</label>
+                  <input type="number" step="0.01" id="c_bd_baseAware" class="crit-input" placeholder="예: 5.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_bd_baseExec">[기반구축] 실행 구분점 (≥)</label>
+                  <input type="number" step="0.01" id="c_bd_baseExec" class="crit-input" placeholder="예: 5.00" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. RT 평균 격차 참고 & 5. 강점 키워드 구간 -->
+            <div class="crit-box">
+              <div class="crit-box-head">
+                <span class="crit-box-title">4. RT 평균 격차 참고 · 5. 키워드 구간</span>
+                <span class="chip chip-purple">필수</span>
+              </div>
+              <div class="crit-box-desc">
+                <strong>[4번]</strong> 인식우위일 때만 <code>내 격차 − RT 평균 격차</code>를 비교해 큼/비슷/작음을 판정합니다.<br/>
+                <strong>[5번]</strong> 12개 키워드 종합 점수를 높음 / 중간 / 낮음 3구간으로 나눕니다.
+              </div>
+              <div class="crit-fields">
+                <div class="crit-field">
+                  <label for="c_rt_diffCut">[4번] RT 격차 비교 기준 (±)</label>
+                  <input type="number" step="0.01" id="c_rt_diffCut" class="crit-input" placeholder="예: 0.50" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_kw_highCut">[5번] 키워드 '높음' (≥)</label>
+                  <input type="number" step="0.01" id="c_kw_highCut" class="crit-input" placeholder="예: 6.00" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_kw_midCut">[5번] 키워드 '중간' 하한 (≥)</label>
+                  <input type="number" step="0.01" id="c_kw_midCut" class="crit-input" placeholder="예: 5.00" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. 4역량 요약 -->
+            <div class="crit-box">
+              <div class="crit-box-head">
+                <span class="crit-box-title">6. 4역량 종합 요약 (편차 · 수준)</span>
+                <span class="chip chip-purple">필수</span>
+              </div>
+              <div class="crit-box-desc">
+                4대 역량 종합 점수의 <strong>편차</strong>(최고−최저 → 두드러짐/고름)와 전반적 <strong>수준</strong>(모두 높음 / 모두 낮음 / 일반)을 판정합니다.
+              </div>
+              <div class="crit-fields">
+                <div class="crit-field">
+                  <label for="c_cs_spreadCut">편차 '두드러짐' (최고−최저 ≥)</label>
+                  <input type="number" step="0.01" id="c_cs_spreadCut" class="crit-input" placeholder="예: 0.50" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_cs_allHighMin">수준 '모두 높음' (최저 ≥)</label>
+                  <input type="number" step="0.01" id="c_cs_allHighMin" class="crit-input" placeholder="예: 5.50" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_cs_allLowMax">수준 '모두 낮음' (최고 &lt;)</label>
+                  <input type="number" step="0.01" id="c_cs_allLowMax" class="crit-input" placeholder="예: 5.00" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. 자가진단 vs 다면평가 (1~4순위 배점 매칭) -->
+            <div class="crit-box">
+              <div class="crit-box-head">
+                <span class="crit-box-title">7. 자가진단 vs 다면평가 순위 매칭</span>
+                <span class="chip chip-purple">필수</span>
+              </div>
+              <div class="crit-box-desc">
+                동료가 매긴 1~4순위를 배점으로 환산해 합산 순위를 산출합니다. (동점 시 다면은 1위 횟수 우위→공동 순위 / 자가는 실행 점수 우위)
+              </div>
+              <div class="crit-fields" style="grid-template-columns:repeat(4, 1fr);">
+                <div class="crit-field">
+                  <label for="c_sp_r1Pts">1순위 배점</label>
+                  <input type="number" step="0.5" id="c_sp_r1Pts" class="crit-input" placeholder="예: 4" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_sp_r2Pts">2순위 배점</label>
+                  <input type="number" step="0.5" id="c_sp_r2Pts" class="crit-input" placeholder="예: 3" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_sp_r3Pts">3순위 배점</label>
+                  <input type="number" step="0.5" id="c_sp_r3Pts" class="crit-input" placeholder="예: 2" />
+                </div>
+                <div class="crit-field">
+                  <label for="c_sp_r4Pts">4순위 배점</label>
+                  <input type="number" step="0.5" id="c_sp_r4Pts" class="crit-input" placeholder="예: 1" />
+                </div>
+              </div>
+              <div class="crit-fields" style="margin-top:10px; align-items:end;">
+                <div class="crit-field">
+                  <label for="c_sp_topCut">상위권 인정 순위 (1~N위)</label>
+                  <input type="number" step="1" min="1" max="3" id="c_sp_topCut" class="crit-input" placeholder="예: 2 (1~2위 상위)" />
+                </div>
+                <div class="crit-field">
+                  <label class="crit-chk-row" style="margin-bottom:6px;">
+                    <input type="checkbox" id="c_sp_showBothLow" onchange="syncCriteriaToggleStates()" />
+                    <span>자가·동료 모두 하위권(3~4위)도 표기</span>
+                  </label>
+                  <input type="text" id="c_sp_bothLowLabel" class="crit-input" placeholder="표기 라벨 (예: 확실한 성장 영역)" disabled />
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. 집단 비교 (선택 입력형: 기준 숫자를 입력·체크한 비교 축만 산출) -->
+            <div class="crit-box" style="grid-column: 1 / -1;">
+              <div class="crit-box-head">
+                <span class="crit-box-title">8. 집단 비교 기준 (기준 숫자가 입력·활성화된 비교 축만 산출)</span>
+                <span class="chip chip-gray">선택 활성형</span>
+              </div>
+              <div class="crit-box-desc">
+                <code>나(또는 집단A) − 비교집단 ≥ +기준치</code> → <strong>높음</strong> / <code>|차이| &lt; 기준치</code> → <strong>비슷</strong> / <code>≤ −기준치</code> → <strong>낮음</strong>.<br/>
+                비교할 축을 체크하고 기준 숫자를 입력하면 해당 비교만 정확히 활성화됩니다. (숫자를 입력하면 체크박스가 자동 활성화됩니다)
+              </div>
+
+              <div class="crit-fields" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px;">
+                <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px;">
+                  <div style="font-size:13px; font-weight:800; margin-bottom:6px; color:var(--primary-text);">① 개인 리포트 내 비교집단 대비</div>
+                  <label class="crit-chk-row"><input type="checkbox" id="c_gc_enOverall" onchange="syncCriteriaToggleStates()" /> <span>나 vs RT 전체 평균</span></label>
+                  <label class="crit-chk-row"><input type="checkbox" id="c_gc_enRole" onchange="syncCriteriaToggleStates()" /> <span>나 vs 동일 직급(시니어/주니어) 평균</span></label>
+                  <label class="crit-chk-row"><input type="checkbox" id="c_gc_enTeam" onchange="syncCriteriaToggleStates()" /> <span>나 vs 소속 팀 평균</span></label>
+                  <div class="crit-field" style="margin-top:8px;">
+                    <label for="c_gc_personalCut">개인 vs 비교집단 차이 기준 (±)</label>
+                    <input type="number" step="0.01" id="c_gc_personalCut" class="crit-input" placeholder="숫자 입력 시 활성 (예: 0.30)" oninput="onTypeGroupCutInput('PERSONAL')" />
+                  </div>
+                </div>
+
+                <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px;">
+                  <div style="font-size:13px; font-weight:800; margin-bottom:6px; color:var(--primary-text);">② 팀 간 비교 (팀 vs 전체 · 팀 대 팀)</div>
+                  <label class="crit-chk-row">
+                    <input type="checkbox" id="c_gc_enTeamVsTeam" onchange="syncCriteriaToggleStates()" />
+                    <span>4개 팀 간 역량 비교 산출</span>
+                  </label>
+                  <div class="caption" style="margin:4px 0 10px;">활성화 시 ⑥ 집단 비교 탭에 팀별 RT 전체 대비 및 팀 대 팀 1:1 비교표가 열립니다.</div>
+                  <div class="crit-field">
+                    <label for="c_gc_teamCut">팀 간 비교 차이 기준 (±)</label>
+                    <input type="number" step="0.01" id="c_gc_teamCut" class="crit-input" placeholder="숫자 입력 시 활성 (예: 0.30)" oninput="onTypeGroupCutInput('TEAM')" />
+                  </div>
+                </div>
+
+                <div style="background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px;">
+                  <div style="font-size:13px; font-weight:800; margin-bottom:6px; color:var(--primary-text);">③ 직급 간 비교 (시니어 vs 주니어)</div>
+                  <label class="crit-chk-row">
+                    <input type="checkbox" id="c_gc_enRoleVsRole" onchange="syncCriteriaToggleStates()" />
+                    <span>시니어 vs 주니어 역량 비교 산출</span>
+                  </label>
+                  <div class="caption" style="margin:4px 0 10px;">활성화 시 ⑥ 집단 비교 탭에 시니어·주니어 평균 차이 및 판정표가 열립니다.</div>
+                  <div class="crit-field">
+                    <label for="c_gc_roleCut">시니어 vs 주니어 차이 기준 (±)</label>
+                    <input type="number" step="0.01" id="c_gc_roleCut" class="crit-input" placeholder="숫자 입력 시 활성 (예: 0.30)" oninput="onTypeGroupCutInput('ROLE')" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid var(--line);">
+            <button type="button" id="btnExportAnalysisSheet" class="btn btn-locked btn-sm" onclick="exportCriteriaAnalysisToSheet()">
+              📑 구글 시트로 기준기반 분석결과 내보내기
+            </button>
+            <button type="button" id="btnSaveCriteriaRun" class="btn btn-purple" onclick="saveCriteriaAndRunAnalysis()">
+              기준 저장 및 분석 시작
+            </button>
+          </div>
+        </div>
+
+        <!-- 탭 5: 개인별 기준 기반 분석 결과 (차트 시각화 없이 순수 기준 판정 & 수치 테이블) -->
+        <div id="aPanel5" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <strong style="font-size:15px;">👤 분석 대상 부원 선택</strong>
+              <select id="anPersonSel" class="select" style="max-width:260px; padding:9px 13px; font-size:14px;" onchange="renderIndividualAnalysisView()"></select>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span id="anAppliedTimestamp" class="caption"></span>
+              <button type="button" class="btn btn-gray btn-sm" onclick="setAdmTab(4)">기준 수치 수정</button>
+            </div>
+          </div>
+          <div id="anPersonReportBox"></div>
+        </div>
+
+        <!-- 탭 6: 집단 비교 분석 결과 (8번 기준에서 숫자가 입력·활성화된 비교 축만 출력) -->
+        <div id="aPanel6" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h3 class="h2">집단 비교 분석 결과 (입력된 기준 수치 기반)</h3>
+              <p class="caption" style="margin:3px 0 0;">④ 분석 기준 설정의 [8. 집단 비교]에서 활성화하고 기준 숫자를 입력한 비교 축만 표시됩니다.</p>
+            </div>
+            <button type="button" class="btn btn-gray btn-sm" onclick="setAdmTab(4)">비교 기준 수정</button>
+          </div>
+          <div id="anGroupCompareBox"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* GitHub Pages 등 외부 정적 호스팅 환경에서 window.GAS_WEB_APP_URL을 통해 백엔드(doPost)와 통신 */
+
+    (function initGasExternalBridge() {
+      var isNativeGas = (typeof google !== "undefined" && google.script && google.script.run);
+      if (isNativeGas) return;
+
+      var API_METHODS = [
+        "apiGetInitMeta",
+        "apiLookupMemberStatus",
+        "apiSubmitSelfDiagnosis",
+        "apiSubmitPeerEvaluation",
+        "apiAdminGetDashboard",
+        "apiAdminSetPortalMode",
+        "apiAdminClearLiveTestResponses",
+        "apiAdminDeleteLogRow",
+        "apiAdminTogglePeerStatus",
+        "apiAdminUpdateSingleMemberTargets",
+        "apiAdminSaveRoster",
+        "apiAdminResetDefaultRoster",
+        "apiAdminSaveAnalysisCriteria",
+        "apiAdminClearAnalysisCriteria",
+        "apiAdminExportAnalysisSheet"
+      ];
+
+      function buildRunner(onSuccess, onFailure) {
+        var runner = {
+          withSuccessHandler: function(fn) { return buildRunner(fn, onFailure); },
+          withFailureHandler: function(fn) { return buildRunner(onSuccess, fn); }
+        };
+
+        API_METHODS.forEach(function(methodName) {
+          runner[methodName] = function() {
+            var args = Array.prototype.slice.call(arguments);
+            var endpoint = String(window.GAS_WEB_APP_URL || "").trim();
+
+            if (!endpoint) {
+              var noticeEl = document.getElementById("gasUrlSetupNotice");
+              if (noticeEl) noticeEl.classList.remove("hidden");
+              var cfgErr = new Error("index.html의 GAS_WEB_APP_URL에 Google Apps Script 웹 앱 주소(/exec)를 입력해 주세요.");
+              if (onFailure) setTimeout(function() { onFailure(cfgErr); }, 0);
+              return;
+            }
+
+            if (/\/edit(\b|$|\?)/.test(endpoint) || /\/dev(\b|$|\?)/.test(endpoint)) {
+              var urlErr = new Error("편집기(/edit)나 테스트(/dev) 주소가 아닌 정식 배포 웹 앱 주소(/exec)를 입력해 주세요.");
+              if (onFailure) setTimeout(function() { onFailure(urlErr); }, 0);
+              return;
+            }
+
+            fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: methodName, args: args }),
+              redirect: "follow"
+            })
+              .then(function(resp) {
+                if (!resp.ok) throw new Error("서버 통신 오류 (HTTP " + resp.status + ")");
+                return resp.json();
+              })
+              .then(function(payload) {
+                if (!payload || payload.ok !== true) {
+                  throw new Error((payload && payload.error) ? payload.error : "서버 처리 중 오류가 발생했습니다.");
+                }
+                if (onSuccess) onSuccess(payload.data);
+              })
+              .catch(function(err) {
+                if (onFailure) onFailure(err instanceof Error ? err : new Error(String(err)));
+              });
+          };
+        });
+
+        return runner;
+      }
+
+      window.google = window.google || {};
+      window.google.script = window.google.script || {};
+      window.google.script.run = buildRunner(null, null);
+    })();
+
+    var META = null;
+    var MEMBER = null;
+    var SELF_ANS = {};
+    var SELF_PAGE = 0;
+    var PER_PAGE = 15;
+    var BUSY = false;
+
+    var SCALE_TXT = {
+      1: "전혀 그렇지 않다", 2: "그렇지 않다", 3: "약간 그렇지 않다",
+      4: "보통이다", 5: "약간 그렇다", 6: "그렇다", 7: "매우 그렇다"
+    };
+
+    var PEER = {
+      targetName: "",
+      ranks: [null, null, null, null],
+      bestKeywords: [],
+      leastKeywords: []
+    };
+    var ADM_PW = "";
+    var ADM = null;
+    var ADM_VIEW_MODE = "LIVE";
+    var TEAM_LIST = ["기획컨텐츠팀", "경력개발팀", "성과관리팀", "조직문화팀"];
+    var ASSIGN_SET = {};
+
+    window.addEventListener("DOMContentLoaded", function() {
+      barStart();
+      google.script.run
+        .withSuccessHandler(function(res) {
+          META = res;
+          barEnd();
+          syncPortalModeBanner(META.portalMode);
+        })
+        .withFailureHandler(function(err) {
+          barEnd();
+          toast("초기화 실패: " + err.message);
+        })
+        .apiGetInitMeta();
+    });
+
+    function syncPortalModeBanner(pMode) {
+      var isDemo = pMode === "DEMO";
+      document.getElementById("demoQuickBar").classList.toggle("hidden", !isDemo);
+      document.getElementById("nameInput").placeholder = isDemo ? "예시 알파벳 입력 (예: A, C, G)" : "실명 입력 (예: 정원)";
+    }
+
+    function barStart() { document.getElementById("topLoader").style.width = "70%"; }
+    function barEnd() {
+      var el = document.getElementById("topLoader");
+      el.style.width = "100%";
+      setTimeout(function() { el.style.width = "0%"; }, 240);
+    }
+
+    var tTimer = null;
+    function toast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (tTimer) clearTimeout(tTimer);
+      tTimer = setTimeout(function() { el.classList.remove("show"); }, 2600);
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function showView(id) {
+      var wide = id === "viewAdmin" && ADM;
+      document.getElementById("mainWrap").classList.toggle("wide", Boolean(wide));
+      document.getElementById("gnbInner").classList.toggle("wide", Boolean(wide));
+
+      ["viewPortal", "viewSelf", "viewPeer", "viewAdmin"].forEach(function(v) {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+      document.getElementById("navHome").classList.toggle("active", id !== "viewAdmin");
+      document.getElementById("navAdmin").classList.toggle("active", id === "viewAdmin");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome(refresh) {
+      showView("viewPortal");
+      if (MEMBER) {
+        renderPortalStatus(MEMBER);
+        if (refresh) lookupMember(false);
+      }
+    }
+
+    function quickLookup(val) {
+      document.getElementById("nameInput").value = val;
+      lookupMember(true);
+    }
+
+    /* ---------------- 1. 응시자 포털 조회 ---------------- */
+    function lookupMember(notify) {
+      var inp = document.getElementById("nameInput");
+      var val = inp.value.replace(/\s+/g, "").trim();
+      if (!val) { toast("이름을 입력해 주세요"); inp.focus(); return; }
+      if (META && META.portalMode === "DEMO" && /^[a-zA-Z]$/.test(val)) val = val.toUpperCase();
+      inp.value = val;
+
+      var btn = document.getElementById("btnLookup");
+      btn.disabled = true;
+      barStart();
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          barEnd();
+          btn.disabled = false;
+          if (!res.found) { toast(res.message); return; }
+          MEMBER = res;
+          if (META) META.portalMode = res.portalMode;
+          syncPortalModeBanner(res.portalMode);
+          renderPortalStatus(res);
+          if (notify) toast(res.member.name + " 님의 현황을 불러왔어요");
+        })
+        .withFailureHandler(function(err) {
+          barEnd();
+          btn.disabled = false;
+          toast("조회 오류: " + err.message);
+        })
+        .apiLookupMemberStatus(val);
+    }
+
+    function renderPortalStatus(d) {
+      document.getElementById("portalStatusArea").classList.remove("hidden");
+      document.getElementById("userTeamChip").textContent = d.member.team || "RT 7기";
+      document.getElementById("userRoleChip").textContent = d.member.role + (d.member.position ? (" · " + d.member.position) : "");
+
+      var total = 1 + d.peerEvaluation.totalAssigned;
+      var done = (d.selfDiagnosis.completed ? 1 : 0) + d.peerEvaluation.completedCount;
+      var left = total - done;
+      var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("userStatusHeading").textContent =
+        left === 0 ? (d.member.name + " 님, 모든 검사를 완료했어요") : (d.member.name + " 님, 남은 검사가 " + left + "건 있어요");
+      document.getElementById("userPctLabel").textContent = done + " / " + total + " 완료 (" + pct + "%)";
+      document.getElementById("userProgBar").style.width = pct + "%";
+
+      var todos = [];
+      var dones = [];
+
+      if (!d.selfDiagnosis.completed) {
+        todos.push(
+          '<div class="task-item actionable" onclick="openSelf()">' +
+            '<div class="task-info">' +
+              '<div class="task-dot todo">1</div>' +
+              '<div><div class="task-name">역량모델링 자가진단</div><div class="task-meta">60문항 · 약 8~10분 소요</div></div>' +
+            '</div>' +
+            '<button class="btn btn-purple btn-sm">시작하기</button>' +
+          '</div>'
+        );
+      } else {
+        dones.push(
+          '<div class="task-item">' +
+            '<div class="task-info">' +
+              '<div class="task-dot done">✓</div>' +
+              '<div><div class="task-name">역량모델링 자가진단</div><div class="task-meta">제출 완료 · ' + esc(d.selfDiagnosis.submittedAt) + '</div></div>' +
+            '</div>' +
+            '<span class="chip chip-done">완료</span>' +
+          '</div>'
+        );
+      }
+
+      d.peerEvaluation.targets.forEach(function(t) {
+        var meta = [t.team, t.position || t.role].filter(Boolean).join(" · ");
+        if (!t.completed) {
+          todos.push(
+            '<div class="task-item actionable" data-t="' + esc(t.name) + '" onclick="openPeer(this.dataset.t)">' +
+              '<div class="task-info">' +
+                '<div class="task-dot todo">P</div>' +
+                '<div><div class="task-name">다면평가 · ' + esc(t.name) + '</div><div class="task-meta">' + esc(meta) + '</div></div>' +
+              '</div>' +
+              '<button class="btn btn-soft btn-sm">평가하기</button>' +
+            '</div>'
+          );
+        } else {
+          dones.push(
+            '<div class="task-item">' +
+              '<div class="task-info">' +
+                '<div class="task-dot done">✓</div>' +
+                '<div><div class="task-name">다면평가 · ' + esc(t.name) + '</div><div class="task-meta">제출 완료 · ' + esc(t.submittedAt) + '</div></div>' +
+              '</div>' +
+              '<span class="chip chip-done">완료</span>' +
+            '</div>'
+          );
+        }
+      });
+
+      document.getElementById("todoCnt").textContent = todos.length;
+      document.getElementById("doneCnt").textContent = dones.length;
+      document.getElementById("todoList").innerHTML = todos.length
+        ? todos.join("")
+        : '<div style="padding:16px 2px; font-size:13.5px; color:var(--text-3);">남은 검사가 없습니다. 참여해 주셔서 감사합니다!</div>';
+      document.getElementById("doneList").innerHTML = dones.length
+        ? dones.join("")
+        : '<div style="padding:16px 2px; font-size:13.5px; color:var(--text-3);">아직 제출한 검사가 없습니다.</div>';
+    }
+
+    /* ---------------- 2. 자가진단 (인트로 안내 + 60문항) ---------------- */
+    function dKey(name) { return "RT7_DRAFT_V8_" + (META ? META.portalMode : "LIVE") + "_" + name; }
+
+    function openSelf() {
+      if (!MEMBER || !META) return;
+      var m = MEMBER.member;
+      var badgeText = m.name + " · " + m.team + " (" + m.role + ")";
+      document.getElementById("selfIntroMemberBadge").textContent = badgeText;
+      document.getElementById("selfMemberBadge").textContent = badgeText;
+
+      SELF_ANS = {};
+      try {
+        var saved = localStorage.getItem(dKey(m.name));
+        if (saved) SELF_ANS = JSON.parse(saved) || {};
+      } catch (e) {}
+
+      var savedCnt = Object.keys(SELF_ANS).length;
+      var totalCnt = META.selfQuestions.length;
+      document.getElementById("btnStartSelfQuestions").textContent = savedCnt > 0
+        ? ("안내를 확인했어요 · 이어서 응답하기 (" + savedCnt + " / " + totalCnt + " 완료)")
+        : "안내를 확인했어요 · 진단 시작하기";
+
+      SELF_PAGE = 0;
+      document.getElementById("selfIntroBox").classList.remove("hidden");
+      document.getElementById("selfSurveyBox").classList.add("hidden");
+      showView("viewSelf");
+    }
+
+    function startSelfQuestions() {
+      document.getElementById("selfIntroBox").classList.add("hidden");
+      document.getElementById("selfSurveyBox").classList.remove("hidden");
+      renderSelfPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderSelfPage() {
+      var total = META.selfQuestions.length;
+      var pages = Math.ceil(total / PER_PAGE);
+      var s = SELF_PAGE * PER_PAGE;
+      var e = Math.min(s + PER_PAGE, total);
+      var items = META.selfQuestions.slice(s, e);
+
+      document.getElementById("selfPageLabel").textContent = (SELF_PAGE + 1) + " / " + pages + " 페이지";
+      document.getElementById("selfRangeLabel").textContent = (s + 1) + " ~ " + e + "번 문항";
+
+      document.getElementById("selfQList").innerHTML = items.map(function(q) {
+        var v = SELF_ANS[q.qNum];
+        var txt = v ? (v + "점 · " + SCALE_TXT[v]) : "";
+        var btns = [1, 2, 3, 4, 5, 6, 7].map(function(n) {
+          return '<button type="button" class="c-btn' + (v === n ? ' on' : '') + '" id="cb_' + q.qNum + '_' + n + '" onclick="pickScore(' + q.qNum + ',' + n + ')">' + n + '</button>';
+        }).join("");
+
+        return (
+          '<div class="q-card' + (v ? ' answered' : '') + '" id="qc_' + q.qNum + '">' +
+            '<div class="q-top">' +
+              '<span class="q-no">' + q.qNum + '번</span>' +
+              '<span class="q-sel-txt" id="qt_' + q.qNum + '">' + esc(txt) + '</span>' +
+            '</div>' +
+            '<p class="q-body">' + esc(q.text) + '</p>' +
+            '<div class="likert-wrap">' +
+              '<div class="likert-circles">' + btns + '</div>' +
+              '<div class="likert-ends"><span>전혀 그렇지 않다</span><span>매우 그렇다</span></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("btnPrevPage").disabled = SELF_PAGE === 0;
+      var last = SELF_PAGE === pages - 1;
+      document.getElementById("btnNextPage").classList.toggle("hidden", last);
+      document.getElementById("btnSubmitSelf").classList.toggle("hidden", !last);
+      updateSelfBar();
+    }
+
+    function pickScore(qNum, val) {
+      SELF_ANS[qNum] = val;
+      for (var i = 1; i <= 7; i++) {
+        var b = document.getElementById("cb_" + qNum + "_" + i);
+        if (b) b.classList.toggle("on", i === val);
+      }
+      var c = document.getElementById("qc_" + qNum);
+      if (c) { c.classList.add("answered"); c.classList.remove("missing"); }
+      var t = document.getElementById("qt_" + qNum);
+      if (t) t.textContent = val + "점 · " + SCALE_TXT[val];
+
+      try { localStorage.setItem(dKey(MEMBER.member.name), JSON.stringify(SELF_ANS)); } catch (e) {}
+      updateSelfBar();
+    }
+
+    function updateSelfBar() {
+      var total = META.selfQuestions.length;
+      var cnt = Object.keys(SELF_ANS).length;
+      document.getElementById("selfDoneLabel").textContent = cnt + " / " + total + " 완료";
+      document.getElementById("selfBarFill").style.width = Math.round((cnt / total) * 100) + "%";
+    }
+
+    function validateSelfPage() {
+      var s = SELF_PAGE * PER_PAGE;
+      var e = Math.min(s + PER_PAGE, META.selfQuestions.length);
+      var firstMiss = null;
+      for (var i = s; i < e; i++) {
+        var qn = META.selfQuestions[i].qNum;
+        if (!SELF_ANS[qn]) {
+          if (!firstMiss) firstMiss = qn;
+          var card = document.getElementById("qc_" + qn);
+          if (card) card.classList.add("missing");
+        }
+      }
+      if (firstMiss) {
+        var el = document.getElementById("qc_" + firstMiss);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        toast(firstMiss + "번 문항을 선택해 주세요");
+        return false;
+      }
+      return true;
+    }
+
+    function moveSelfPage(dir) {
+      if (dir > 0 && !validateSelfPage()) return;
+      SELF_PAGE += dir;
+      renderSelfPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function submitSelf() {
+      if (BUSY) return;
+      if (!validateSelfPage()) return;
+      if (Object.keys(SELF_ANS).length < 60) { toast("응답하지 않은 문항이 있습니다"); return; }
+
+      BUSY = true;
+      var btn = document.getElementById("btnSubmitSelf");
+      btn.disabled = true;
+      btn.textContent = "제출 중...";
+      barStart();
+
+      var m = MEMBER.member;
+      google.script.run
+        .withSuccessHandler(function(res) {
+          BUSY = false;
+          barEnd();
+          btn.disabled = false;
+          btn.textContent = "최종 제출하기";
+          try { localStorage.removeItem(dKey(m.name)); } catch (e) {}
+          MEMBER = res.updatedStatus;
+          toast("자가진단 제출이 완료되었어요");
+          goHome(false);
+        })
+        .withFailureHandler(function(err) {
+          BUSY = false;
+          barEnd();
+          btn.disabled = false;
+          btn.textContent = "최종 제출하기";
+          toast("제출 오류: " + err.message);
+        })
+        .apiSubmitSelfDiagnosis({
+          name: m.name,
+          role: m.role || "주니어",
+          team: m.team || "성과관리팀",
+          answers: SELF_ANS
+        });
+    }
+
+    /* ---------------- 3. 동료 다면평가 (1~4순위 → 1순위 키워드 → 4순위 키워드 → 1순위만 서술형) ---------------- */
+    function openPeer(preTarget) {
+      if (!MEMBER || !META) return;
+      var targets = MEMBER.peerEvaluation.targets;
+      if (!targets || targets.length === 0) { toast("배정된 다면평가 대상이 없습니다"); return; }
+
+      document.getElementById("peerHeaderName").textContent = MEMBER.member.name;
+      var rem = MEMBER.peerEvaluation.remainingCount;
+      document.getElementById("peerStep1Guide").textContent =
+        rem > 0
+          ? ("배정된 " + targets.length + "명 중 남은 평가 대상은 " + rem + "명입니다. 한 명씩 제출한 뒤 이어서 다음 동료를 평가할 수 있습니다.")
+          : "배정된 모든 동료의 평가를 완료했습니다.";
+
+      var sel = document.getElementById("peerTargetSelect");
+      var todoOpts = targets.filter(function(t) { return !t.completed; });
+      var doneOpts = targets.filter(function(t) { return t.completed; });
+
+      var optHtml = '<option value="">평가할 동료를 선택해 주세요</option>';
+      if (todoOpts.length > 0) {
+        optHtml += '<optgroup label="남은 평가 대상">' + todoOpts.map(function(t) {
+          return '<option value="' + esc(t.name) + '">' + esc(t.name) + ' (' + esc(t.team) + ')</option>';
+        }).join("") + '</optgroup>';
+      }
+      if (doneOpts.length > 0) {
+        optHtml += '<optgroup label="제출 완료 대상">' + doneOpts.map(function(t) {
+          return '<option value="' + esc(t.name) + '">' + esc(t.name) + ' (' + esc(t.team) + ' · 제출완료)</option>';
+        }).join("") + '</optgroup>';
+      }
+      sel.innerHTML = optHtml;
+
+      var picked = preTarget || (todoOpts.length > 0 ? todoOpts[0].name : "");
+      PEER = {
+        targetName: picked,
+        ranks: [null, null, null, null],
+        bestKeywords: [],
+        leastKeywords: []
+      };
+      sel.value = picked;
+      document.getElementById("peerEpisodeInput").value = "";
+      updateEpisodeCount();
+      onPeerTargetChange();
+
+      showView("viewPeer");
+      setPeerStepUI(1);
+    }
+
+    function updateEpisodeCount() {
+      var len = document.getElementById("peerEpisodeInput").value.trim().length;
+      var el = document.getElementById("epCharCount");
+      el.textContent = len + "자 (최소 10자)";
+      el.style.color = len >= 10 ? "var(--green)" : "var(--text-3)";
+    }
+
+    function onPeerTargetChange() {
+      var val = document.getElementById("peerTargetSelect").value;
+      if (PEER.targetName !== val) {
+        PEER.targetName = val;
+        PEER.ranks = [null, null, null, null];
+        PEER.bestKeywords = [];
+        PEER.leastKeywords = [];
+      }
+      var found = (MEMBER.peerEvaluation.targets || []).find(function(t) { return t.name === val; });
+      document.getElementById("peerDupWarn").classList.toggle("hidden", !(found && found.completed));
+    }
+
+    function resetPeerRanks() {
+      PEER.ranks = [null, null, null, null];
+      PEER.bestKeywords = [];
+      PEER.leastKeywords = [];
+      renderPeerRankStep();
+    }
+
+    function unassignRankSlot(slotIdx) {
+      if (!PEER.ranks[slotIdx]) return;
+      PEER.ranks[slotIdx] = null;
+      if (slotIdx === 0) PEER.bestKeywords = [];
+      if (slotIdx === 3) PEER.leastKeywords = [];
+      renderPeerRankStep();
+    }
+
+    function toggleCompRank(cName) {
+      var existingIdx = PEER.ranks.indexOf(cName);
+      if (existingIdx !== -1) {
+        PEER.ranks[existingIdx] = null;
+        if (existingIdx === 0) PEER.bestKeywords = [];
+        if (existingIdx === 3) PEER.leastKeywords = [];
+        renderPeerRankStep();
+        return;
+      }
+
+      var emptyIdx = PEER.ranks.indexOf(null);
+      if (emptyIdx === -1) {
+        toast("1~4순위가 모두 지정되었습니다. 수정하려면 선택한 역량을 다시 눌러 해제해 주세요");
+        return;
+      }
+      PEER.ranks[emptyIdx] = cName;
+      if (emptyIdx === 0) PEER.bestKeywords = [];
+      if (emptyIdx === 3) PEER.leastKeywords = [];
+      renderPeerRankStep();
+    }
+
+    function renderPeerRankStep() {
+      var slotMeta = [
+        { label: "1순위 · 잘 드러남", cls: "slot-1" },
+        { label: "2순위", cls: "slot-2" },
+        { label: "3순위", cls: "slot-3" },
+        { label: "4순위 · 덜 드러남", cls: "slot-4" }
+      ];
+
+      document.getElementById("peerRankBoard").innerHTML = slotMeta.map(function(sm, idx) {
+        var cName = PEER.ranks[idx];
+        return (
+          '<div class="rank-slot ' + sm.cls + (cName ? ' filled' : '') + '"' +
+               (cName ? (' onclick="unassignRankSlot(' + idx + ')" title="클릭하여 해제"') : '') + '>' +
+            '<div class="rank-slot-top">' +
+              '<span>' + esc(sm.label) + '</span>' +
+              (cName ? '<span style="font-size:11px; opacity:0.75;">✕</span>' : '') +
+            '</div>' +
+            (cName
+              ? ('<div class="rank-slot-val">' + esc(cName) + '</div>')
+              : '<div class="rank-slot-empty">선택 대기</div>') +
+          '</div>'
+        );
+      }).join("");
+
+      document.getElementById("peerCompList").innerHTML = META.peerCompetencies.map(function(c) {
+        var rIdx = PEER.ranks.indexOf(c.name);
+        var rankNum = rIdx !== -1 ? (rIdx + 1) : 0;
+        var boxCls = "choice-box";
+        var badgeHtml = "";
+
+        if (rankNum === 1) {
+          boxCls += " on";
+          badgeHtml = '<span class="chip chip-purple" style="background:#fff;">1순위 · 가장 잘 드러남</span>';
+        } else if (rankNum === 2 || rankNum === 3) {
+          boxCls += " on-mid";
+          badgeHtml = '<span class="chip chip-purple">' + rankNum + '순위</span>';
+        } else if (rankNum === 4) {
+          boxCls += " on-least";
+          badgeHtml = '<span class="chip chip-amber" style="background:#fff;">4순위 · 가장 덜 드러남</span>';
+        }
+
+        return (
+          '<div class="' + boxCls + '" data-c="' + esc(c.name) + '" onclick="toggleCompRank(this.dataset.c)">' +
+            '<div class="choice-mark">' + (rankNum > 0 ? rankNum : '') + '</div>' +
+            '<div style="flex:1;">' +
+              '<div class="choice-title">' + esc(c.name) + badgeHtml + '</div>' +
+              '<div class="choice-desc">' + esc(c.definition) + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function splitKeywordParts(fullStr) {
+      var idx = fullStr.indexOf(" (");
+      if (idx === -1) return { title: fullStr, desc: "" };
+      return {
+        title: fullStr.substring(0, idx).trim(),
+        desc: fullStr.substring(idx + 2, fullStr.length - 1).trim()
+      };
+    }
+
+    function renderPeerBestKws() {
+      var bestCompName = PEER.ranks[0];
+      var comp = META.peerCompetencies.find(function(c) { return c.name === bestCompName; });
+      if (!comp) return;
+
+      document.getElementById("pStep3Target").textContent = "평가 대상 · " + PEER.targetName;
+      document.getElementById("pStep3Comp").textContent = comp.name;
+      document.getElementById("pStep3Def").textContent = comp.definition;
+      document.getElementById("pStep3Heading").textContent = comp.name + "에서 어떤 행동이 잘 드러났나요?";
+
+      document.getElementById("peerBestKwList").innerHTML = comp.keywords.map(function(kw, idx) {
+        var on = PEER.bestKeywords.indexOf(kw) !== -1;
+        var parts = splitKeywordParts(kw);
+        return (
+          '<div class="choice-box' + (on ? ' on' : '') + '" onclick="toggleBestKw(' + idx + ')">' +
+            '<div class="choice-mark sq">' + (on ? '✓' : '') + '</div>' +
+            '<div>' +
+              '<div class="choice-title">' + esc(parts.title) + '</div>' +
+              (parts.desc ? ('<div class="choice-desc">' + esc(parts.desc) + '</div>') : '') +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function toggleBestKw(idx) {
+      var comp = META.peerCompetencies.find(function(c) { return c.name === PEER.ranks[0]; });
+      if (!comp) return;
+      var kw = comp.keywords[idx];
+      var pos = PEER.bestKeywords.indexOf(kw);
+      if (pos === -1) PEER.bestKeywords.push(kw);
+      else PEER.bestKeywords.splice(pos, 1);
+      renderPeerBestKws();
+    }
+
+    function renderPeerLeastKws() {
+      var leastCompName = PEER.ranks[3];
+      var comp = META.peerCompetencies.find(function(c) { return c.name === leastCompName; });
+      if (!comp) return;
+
+      document.getElementById("pStep4Target").textContent = "평가 대상 · " + PEER.targetName;
+      document.getElementById("pStep4Comp").textContent = comp.name;
+      document.getElementById("pStep4Def").textContent = comp.definition;
+      document.getElementById("pStep4Heading").textContent = comp.name + "에서 상대적으로 덜 드러난 행동은 무엇인가요?";
+
+      document.getElementById("peerLeastKwList").innerHTML = comp.keywords.map(function(kw, idx) {
+        var on = PEER.leastKeywords.indexOf(kw) !== -1;
+        var parts = splitKeywordParts(kw);
+        return (
+          '<div class="choice-box' + (on ? ' on-least' : '') + '" onclick="toggleLeastKw(' + idx + ')">' +
+            '<div class="choice-mark sq">' + (on ? '✓' : '') + '</div>' +
+            '<div>' +
+              '<div class="choice-title">' + esc(parts.title) + '</div>' +
+              (parts.desc ? ('<div class="choice-desc">' + esc(parts.desc) + '</div>') : '') +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function toggleLeastKw(idx) {
+      var comp = META.peerCompetencies.find(function(c) { return c.name === PEER.ranks[3]; });
+      if (!comp) return;
+      var kw = comp.keywords[idx];
+      var pos = PEER.leastKeywords.indexOf(kw);
+      if (pos === -1) PEER.leastKeywords.push(kw);
+      else PEER.leastKeywords.splice(pos, 1);
+      renderPeerLeastKws();
+    }
+
+    function goPeerStep(n) {
+      if (n >= 2 && !PEER.targetName) {
+        toast("평가할 동료를 선택해 주세요");
+        return;
+      }
+      if (n >= 3 && PEER.ranks.indexOf(null) !== -1) {
+        toast("4가지 역량의 1~4순위를 모두 지정해 주세요");
+        return;
+      }
+      if (n >= 4 && PEER.bestKeywords.length === 0) {
+        toast("잘 드러난 역량(" + PEER.ranks[0] + ")의 키워드를 1개 이상 선택해 주세요");
+        return;
+      }
+      if (n >= 5 && PEER.leastKeywords.length === 0) {
+        toast("덜 드러난 역량(" + PEER.ranks[3] + ")의 키워드를 1개 이상 선택해 주세요");
+        return;
+      }
+
+      if (n === 2) {
+        document.getElementById("pStep2Target").textContent = "평가 대상 · " + PEER.targetName;
+        renderPeerRankStep();
+      } else if (n === 3) {
+        renderPeerBestKws();
+      } else if (n === 4) {
+        renderPeerLeastKws();
+      } else if (n === 5) {
+        var bestShort = PEER.bestKeywords.map(function(k) { return splitKeywordParts(k).title; }).join(", ");
+        var leastShort = PEER.leastKeywords.map(function(k) { return splitKeywordParts(k).title; }).join(", ");
+        document.getElementById("pStep5Target").textContent = PEER.targetName;
+        document.getElementById("pStep5Ranks").textContent =
+          "1위 " + PEER.ranks[0] + " → 2위 " + PEER.ranks[1] + " → 3위 " + PEER.ranks[2] + " → 4위 " + PEER.ranks[3];
+        document.getElementById("pStep5BestSummary").textContent = PEER.ranks[0] + " (" + bestShort + ")";
+        document.getElementById("pStep5LeastSummary").textContent = PEER.ranks[3] + " (" + leastShort + ")";
+        document.getElementById("pStep5Heading").textContent =
+          "1순위 역량(" + PEER.ranks[0] + ")과 키워드가 잘 드러난 장면을 적어 주세요";
+      }
+      setPeerStepUI(n);
+    }
+
+    function setPeerStepUI(step) {
+      document.getElementById("peerStepBars").classList.toggle("hidden", step === 6);
+      [1, 2, 3, 4, 5].forEach(function(i) {
+        document.getElementById("pStep" + i).classList.toggle("hidden", step !== i);
+        document.getElementById("sBar" + i).classList.toggle("on", step >= i);
+      });
+      document.getElementById("pStepDone").classList.toggle("hidden", step !== 6);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function submitPeer() {
+      if (BUSY) return;
+      if (PEER.ranks.indexOf(null) !== -1) { toast("역량 1~4순위를 모두 선택해 주세요"); return; }
+      if (PEER.bestKeywords.length === 0 || PEER.leastKeywords.length === 0) {
+        toast("잘 드러난 역량과 덜 드러난 역량의 키워드를 모두 선택해 주세요");
+        return;
+      }
+
+      var ep = document.getElementById("peerEpisodeInput").value.trim();
+      if (ep.length < 10) {
+        toast("잘 드러난 역량(" + PEER.ranks[0] + ")의 행동 장면을 10자 이상 적어 주세요");
+        document.getElementById("peerEpisodeInput").focus();
+        return;
+      }
+
+      BUSY = true;
+      var btn = document.getElementById("btnSubmitPeer");
+      btn.disabled = true;
+      btn.textContent = "저장 중...";
+      barStart();
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          BUSY = false;
+          barEnd();
+          btn.disabled = false;
+          btn.textContent = "제출하기";
+          MEMBER = res.updatedStatus;
+          var rem = MEMBER.peerEvaluation.remainingCount;
+          document.getElementById("peerDoneDesc").textContent =
+            rem > 0 ? ("남은 평가 대상이 " + rem + "명 있습니다.") : "배정된 모든 다면평가를 완료했습니다!";
+          document.getElementById("btnNextPeer").classList.toggle("hidden", rem === 0);
+          setPeerStepUI(6);
+        })
+        .withFailureHandler(function(err) {
+          BUSY = false;
+          barEnd();
+          btn.disabled = false;
+          btn.textContent = "제출하기";
+          toast("저장 오류: " + err.message);
+        })
+        .apiSubmitPeerEvaluation({
+          evaluatorName: MEMBER.member.name,
+          targetName: PEER.targetName,
+          rankedCompetencies: PEER.ranks,
+          bestKeywords: PEER.bestKeywords,
+          leastKeywords: PEER.leastKeywords,
+          episode: ep
+        });
+    }
+
+    /* ---------------- 4. 어드민 센터 (운영 관리 전용) ---------------- */
+    function openAdmin() {
+      showView("viewAdmin");
+      if (ADM_PW && ADM) {
+        document.getElementById("admLoginCard").classList.add("hidden");
+        document.getElementById("admMain").classList.remove("hidden");
+      }
+    }
+
+    function loginAdmin() {
+      var pw = document.getElementById("admPwInput").value;
+      if (!pw) { toast("비밀번호를 입력해 주세요"); return; }
+      var btn = document.getElementById("btnAdmLogin");
+      btn.disabled = true;
+      barStart();
+
+      google.script.run
+        .withSuccessHandler(function(data) {
+          barEnd();
+          btn.disabled = false;
+          ADM_PW = pw;
+          ADM = data;
+          ADM_VIEW_MODE = data.viewMode;
+          document.getElementById("admLoginCard").classList.add("hidden");
+          document.getElementById("admMain").classList.remove("hidden");
+          document.getElementById("mainWrap").classList.add("wide");
+          document.getElementById("gnbInner").classList.add("wide");
+          renderAdminAll();
+        })
+        .withFailureHandler(function(err) {
+          barEnd();
+          btn.disabled = false;
+          toast(err.message);
+        })
+        .apiAdminGetDashboard(pw, "LIVE");
+    }
+
+    function switchAdminViewMode(targetViewMode) {
+      if (!ADM_PW) return;
+      ADM_VIEW_MODE = targetViewMode;
+      barStart();
+      google.script.run
+        .withSuccessHandler(function(data) {
+          barEnd();
+          ADM = data;
+          renderAdminAll();
+          toast(targetViewMode === "DEMO" ? "예시 샌드박스(A~Z) 뷰로 전환했어요" : "RT 7기 실전 데이터 뷰로 전환했어요");
+        })
+        .withFailureHandler(function(err) { barEnd(); toast(err.message); })
+        .apiAdminGetDashboard(ADM_PW, targetViewMode);
+    }
+
+    function refreshAdmin() {
+      if (!ADM_PW) return;
+      barStart();
+      google.script.run
+        .withSuccessHandler(function(data) {
+          barEnd();
+          ADM = data;
+          renderAdminAll();
+          toast("최신 데이터로 갱신했어요");
+        })
+        .withFailureHandler(function(err) { barEnd(); toast("갱신 오류: " + err.message); })
+        .apiAdminGetDashboard(ADM_PW, ADM_VIEW_MODE);
+    }
+
+    var ADM_ACTIVE_TAB = 1;
+    var COMP_ORDER = ["관계몰입", "주도성", "구조적 사고", "자기성찰"];
+
+    function hasActiveGroupComparison() {
+      if (!ADM || !ADM.analysisConfigured || !ADM.analysisCriteria || !ADM.analysisCriteria.groupCompare) {
+        return false;
+      }
+      var gc = ADM.analysisCriteria.groupCompare;
+      return Boolean(gc.enableTeamVsTeam || gc.enableRoleVsRole);
+    }
+
+    function setAdmTab(n) {
+      if (n === 5) {
+        if (!ADM || !ADM.analysisConfigured) {
+          toast("④ 분석 기준 설정에서 기준 숫자를 상세 입력·저장해야 개인별 분석 결과를 볼 수 있어요");
+          return;
+        }
+      }
+      if (n === 6) {
+        if (!ADM || !ADM.analysisConfigured) {
+          toast("④ 분석 기준 설정에서 기준 숫자를 먼저 입력·저장해 주세요");
+          return;
+        }
+        if (!hasActiveGroupComparison()) {
+          toast("④ 분석 기준 설정의 [8. 집단 비교]에서 팀 간 비교 또는 직급 비교 기준 숫자를 입력·저장하면 열립니다");
+          return;
+        }
+      }
+      ADM_ACTIVE_TAB = n;
+      [1, 2, 3, 4, 5, 6].forEach(function(i) {
+        document.getElementById("aPanel" + i).classList.toggle("hidden", i !== n);
+        document.getElementById("aTab" + i).classList.toggle("active", i === n);
+      });
+    }
+
+    function renderAdminAll() {
+      ADM_VIEW_MODE = ADM.viewMode;
+      if (META) META.portalMode = ADM.portalMode;
+      syncPortalModeBanner(ADM.portalMode);
+
+      var isDemoView = ADM.viewMode === "DEMO";
+      var isDemoPortal = ADM.portalMode === "DEMO";
+      var isReady = Boolean(ADM.analysisConfigured && ADM.analysisResults);
+      var isGroupReady = hasActiveGroupComparison();
+
+      document.getElementById("admModeCard").classList.toggle("demo-active", isDemoView);
+      document.getElementById("viewBtnLive").className = "mode-pill-btn" + (!isDemoView ? " on-live" : "");
+      document.getElementById("viewBtnDemo").className = "mode-pill-btn" + (isDemoView ? " on-demo" : "");
+
+      document.getElementById("admHeaderTitle").textContent = isDemoView
+        ? "🧪 예시 샌드박스(A~Z 26명) 운영 · 분석 뷰"
+        : "🟢 RT 7기 실전(21명) 통합 어드민";
+      document.getElementById("admHeaderSub").textContent = isDemoView
+        ? "예시 전용 시트(예시_배정명단 · 예시_자가진단 · 예시_다면평가) 데이터를 표시 중입니다."
+        : "실전 시트(부원_배정명단 · 자가진단_응답 · 다면평가_응답) 데이터를 표시 중입니다.";
+
+      var aChip = document.getElementById("admAnalysisStatusChip");
+      aChip.className = "chip " + (isReady ? "chip-done" : "chip-locked");
+      aChip.textContent = isReady ? "분석 기준 적용됨 (리포트 활성)" : "분석 기준 미입력 (리포트 잠김)";
+
+      document.getElementById("matrixReportNotice").classList.toggle("hidden", isReady);
+
+      var tab5Btn = document.getElementById("aTab5");
+      tab5Btn.classList.toggle("seg-locked", !isReady);
+      tab5Btn.textContent = isReady ? "⑤ 개인별 분석 결과" : "🔒 ⑤ 개인별 분석 결과";
+
+      var tab6Btn = document.getElementById("aTab6");
+      tab6Btn.classList.toggle("seg-locked", !isGroupReady);
+      tab6Btn.textContent = isGroupReady ? "⑥ 집단 비교 결과" : "🔒 ⑥ 집단 비교 결과";
+
+      var cStatus = document.getElementById("critPanelStatusChip");
+      cStatus.className = "chip " + (isReady ? "chip-done" : "chip-locked");
+      cStatus.textContent = isReady
+        ? ("기준 적용 중 · " + ((ADM.analysisCriteria && ADM.analysisCriteria.updatedAt) || ""))
+        : "기준 미입력 · 잠금 상태";
+
+      document.getElementById("btnResetCriteriaLock").classList.toggle("hidden", !isReady);
+      var expBtn = document.getElementById("btnExportAnalysisSheet");
+      expBtn.className = isReady ? "btn btn-soft btn-sm" : "btn btn-locked btn-sm";
+      document.getElementById("btnSaveCriteriaRun").textContent = isReady
+        ? "기준 수정 저장 및 재분석"
+        : "기준 저장 및 분석 시작";
+
+      var pChip = document.getElementById("portalModeStatusChip");
+      pChip.className = "chip " + (isDemoPortal ? "chip-purple" : "chip-done");
+      pChip.textContent = isDemoPortal ? "현재 응시자 포털: 예시(A~Z) 모드" : "현재 응시자 포털: 실전(21명) 모드";
+
+      document.getElementById("portalModeDescTitle").textContent = isDemoPortal
+        ? "현재 응시자 포털: 예시 체험 모드 (A~Z 26명)"
+        : "현재 응시자 포털: 실전 운영·사전테스트 모드 (RT 7기 21명)";
+      document.getElementById("btnPortalSetLive").className = "btn btn-sm " + (!isDemoPortal ? "btn-purple" : "btn-gray");
+      document.getElementById("btnPortalSetDemo").className = "btn btn-sm " + (isDemoPortal ? "btn-purple" : "btn-gray");
+
+      document.getElementById("assignSectionTitle").textContent = isDemoView
+        ? "다면평가 대상 배정 편집 [예시 A~Z 시트]"
+        : "다면평가 대상 배정 편집 [RT 7기 실전 시트]";
+
+      document.getElementById("admSheetTopBtn").href = ADM.spreadsheetUrl;
+      document.getElementById("admSheetUrl").href = ADM.spreadsheetUrl;
+
+      document.getElementById("kAll").textContent = ADM.kpi.completeAllMembers + " / " + ADM.kpi.totalMembers + "명";
+      document.getElementById("kSelf").textContent = ADM.kpi.selfCompletedCount + " / " + ADM.kpi.totalMembers + "명";
+      document.getElementById("kPeerProg").textContent = ADM.kpi.peerCompletedUnique + " / " + ADM.kpi.peerTotalAssigned + "건";
+      document.getElementById("kPeerCnt").textContent = ADM.kpi.peerValidSubmissions + "건";
+
+      renderMatrix();
+      renderLogs();
+      initAssignEditor();
+      document.getElementById("rawRosterInput").value = ADM.rosterEditorText;
+
+      populateCriteriaForm(ADM.analysisCriteria || null);
+      if (isReady) {
+        initAnalysisPersonSelect();
+        renderIndividualAnalysisView();
+        renderGroupComparisonView();
+      } else {
+        document.getElementById("anPersonReportBox").innerHTML = "";
+        document.getElementById("anGroupCompareBox").innerHTML = "";
+        if (ADM_ACTIVE_TAB === 5 || ADM_ACTIVE_TAB === 6) {
+          setAdmTab(4);
+        }
+      }
+      if (isReady && !isGroupReady && ADM_ACTIVE_TAB === 6) {
+        setAdmTab(4);
+      }
+    }
+
+    function teamBucket(team) {
+      return TEAM_LIST.indexOf(team) === -1 ? "기타" : team;
+    }
+
+    function modeLabel() {
+      return ADM_VIEW_MODE === "DEMO" ? "예시(A~Z)" : "RT 7기 실전";
+    }
+
+    function findRosterEntry(name) {
+      var found = null;
+      ((ADM && ADM.rosterList) || []).forEach(function(r) { if (r.name === name) found = r; });
+      return found;
+    }
+
+    function admRun(invoke, okMsg, after) {
+      if (!ADM_PW) { toast("관리자 로그인이 필요합니다"); return; }
+      if (BUSY) { toast("이전 요청을 처리하고 있어요. 잠시 후 다시 시도해 주세요"); return; }
+      BUSY = true;
+      barStart();
+      var runner = google.script.run
+        .withSuccessHandler(function(data) {
+          BUSY = false;
+          barEnd();
+          if (data && data.kpi) {
+            ADM = data;
+            renderAdminAll();
+          }
+          if (after) after(data);
+          if (okMsg) toast(okMsg);
+        })
+        .withFailureHandler(function(err) {
+          BUSY = false;
+          barEnd();
+          toast("처리 오류: " + (err && err.message ? err.message : err));
+        });
+      invoke(runner);
+    }
+
+    function onClickLockedAnalysis() {
+      toast("④ 분석 기준 설정에서 기준 숫자를 상세 입력·적용한 뒤에 열람할 수 있습니다");
+    }
+
+    function onClickPersonReport(name) {
+      if (!ADM || !ADM.analysisConfigured || !ADM.analysisResults) {
+        toast("④ 분석 기준 설정에서 기준 숫자를 먼저 입력·저장해야 " + name + " 님의 리포트를 볼 수 있어요");
+        return;
+      }
+      var sel = document.getElementById("anPersonSel");
+      if (sel) sel.value = name;
+      renderIndividualAnalysisView();
+      setAdmTab(5);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ---------------- 탭 4: 분석 기준 설정 폼 제어 및 검증 ---------------- */
+    function setCritVal(id, v) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.value = (v === null || v === undefined || v === "") ? "" : String(v);
+    }
+
+    function setCritChk(id, flag) {
+      var el = document.getElementById(id);
+      if (el) el.checked = Boolean(flag);
+    }
+
+    function populateCriteriaForm(c) {
+      if (!c) {
+        [
+          "c_ae_gapCut", "c_ae_awareBase", "c_ae_execBase",
+          "c_rd_r1Cut", "c_rd_r2Cut", "c_rd_r3Cut", "c_rd_exLabel",
+          "c_bd_embodiedHigh", "c_bd_awareHigh", "c_bd_awareMid",
+          "c_bd_execHigh", "c_bd_baseAware", "c_bd_baseExec",
+          "c_rt_diffCut", "c_kw_highCut", "c_kw_midCut",
+          "c_cs_spreadCut", "c_cs_allHighMin", "c_cs_allLowMax",
+          "c_sp_r1Pts", "c_sp_r2Pts", "c_sp_r3Pts", "c_sp_r4Pts",
+          "c_sp_topCut", "c_sp_bothLowLabel",
+          "c_gc_personalCut", "c_gc_teamCut", "c_gc_roleCut"
+        ].forEach(function(id) { setCritVal(id, ""); });
+
+        [
+          "c_sp_showBothLow",
+          "c_gc_enOverall", "c_gc_enRole", "c_gc_enTeam",
+          "c_gc_enTeamVsTeam", "c_gc_enRoleVsRole"
+        ].forEach(function(id) { setCritChk(id, false); });
+
+        syncCriteriaToggleStates();
+        return;
+      }
+
+      setCritVal("c_ae_gapCut", c.aeType.gapCut);
+      setCritVal("c_ae_awareBase", c.aeType.awareBase);
+      setCritVal("c_ae_execBase", c.aeType.execBase);
+
+      setCritVal("c_rd_r1Cut", c.round.r1Cut);
+      setCritVal("c_rd_r2Cut", c.round.r2Cut);
+      setCritVal("c_rd_r3Cut", c.round.r3Cut);
+      setCritVal("c_rd_exLabel", c.round.exceptionLabel);
+
+      setCritVal("c_bd_embodiedHigh", c.aeBand.embodiedExecHigh);
+      setCritVal("c_bd_awareHigh", c.aeBand.awareDomHigh);
+      setCritVal("c_bd_awareMid", c.aeBand.awareDomMid);
+      setCritVal("c_bd_execHigh", c.aeBand.execDomHigh);
+      setCritVal("c_bd_baseAware", c.aeBand.baseBuildAwareCut);
+      setCritVal("c_bd_baseExec", c.aeBand.baseBuildExecCut);
+
+      setCritVal("c_rt_diffCut", c.rtGapRef.diffCut);
+      setCritVal("c_kw_highCut", c.keywordTier.highCut);
+      setCritVal("c_kw_midCut", c.keywordTier.midCut);
+
+      setCritVal("c_cs_spreadCut", c.compSummary.spreadCut);
+      setCritVal("c_cs_allHighMin", c.compSummary.allHighMin);
+      setCritVal("c_cs_allLowMax", c.compSummary.allLowMax);
+
+      setCritVal("c_sp_r1Pts", c.selfVsPeer.rank1Pts);
+      setCritVal("c_sp_r2Pts", c.selfVsPeer.rank2Pts);
+      setCritVal("c_sp_r3Pts", c.selfVsPeer.rank3Pts);
+      setCritVal("c_sp_r4Pts", c.selfVsPeer.rank4Pts);
+      setCritVal("c_sp_topCut", c.selfVsPeer.topRankCut);
+      setCritChk("c_sp_showBothLow", c.selfVsPeer.showBothLow);
+      setCritVal("c_sp_bothLowLabel", c.selfVsPeer.showBothLow ? c.selfVsPeer.bothLowLabel : "");
+
+      setCritChk("c_gc_enOverall", c.groupCompare.enablePersonalVsOverall);
+      setCritChk("c_gc_enRole", c.groupCompare.enablePersonalVsRole);
+      setCritChk("c_gc_enTeam", c.groupCompare.enablePersonalVsTeam);
+      setCritVal("c_gc_personalCut", c.groupCompare.personalDiffCut !== null ? c.groupCompare.personalDiffCut : "");
+
+      setCritChk("c_gc_enTeamVsTeam", c.groupCompare.enableTeamVsTeam);
+      setCritVal("c_gc_teamCut", c.groupCompare.teamDiffCut !== null ? c.groupCompare.teamDiffCut : "");
+
+      setCritChk("c_gc_enRoleVsRole", c.groupCompare.enableRoleVsRole);
+      setCritVal("c_gc_roleCut", c.groupCompare.roleDiffCut !== null ? c.groupCompare.roleDiffCut : "");
+
+      syncCriteriaToggleStates();
+    }
+
+    function syncCriteriaToggleStates() {
+      var showBoth = document.getElementById("c_sp_showBothLow").checked;
+      var lblInp = document.getElementById("c_sp_bothLowLabel");
+      lblInp.disabled = !showBoth;
+      if (showBoth && !lblInp.value.trim()) {
+        lblInp.value = "확실한 성장 영역";
+      }
+    }
+
+    function onTypeGroupCutInput(kind) {
+      if (kind === "PERSONAL") {
+        var v = document.getElementById("c_gc_personalCut").value.trim();
+        if (v !== "") {
+          var anyOn = document.getElementById("c_gc_enOverall").checked ||
+                      document.getElementById("c_gc_enRole").checked ||
+                      document.getElementById("c_gc_enTeam").checked;
+          if (!anyOn) {
+            document.getElementById("c_gc_enOverall").checked = true;
+            document.getElementById("c_gc_enRole").checked = true;
+          }
+        }
+      } else if (kind === "TEAM") {
+        var tv = document.getElementById("c_gc_teamCut").value.trim();
+        document.getElementById("c_gc_enTeamVsTeam").checked = (tv !== "");
+      } else if (kind === "ROLE") {
+        var rv = document.getElementById("c_gc_roleCut").value.trim();
+        document.getElementById("c_gc_enRoleVsRole").checked = (rv !== "");
+      }
+    }
+
+    function fillExampleCriteriaForm() {
+      if (!ADM || !ADM.analysisExamplePreset) return;
+      populateCriteriaForm(ADM.analysisExamplePreset);
+      toast("예시 기준값을 입력칸에 채웠어요. 확인·수정 후 [기준 저장 및 분석 시작]을 눌러 주세요");
+    }
+
+    function clearCriteriaFormInputs() {
+      populateCriteriaForm(null);
+      toast("입력칸을 모두 비웠어요");
+    }
+
+    function readReqNumField(id, label, minV, maxV) {
+      var el = document.getElementById(id);
+      var raw = el ? el.value.trim() : "";
+      if (raw === "") {
+        if (el) el.focus();
+        throw new Error("[" + label + "] 숫자를 입력해 주세요");
+      }
+      var n = Number(raw);
+      if (!isFinite(n) || isNaN(n)) {
+        if (el) el.focus();
+        throw new Error("[" + label + "] 올바른 숫자를 입력해 주세요");
+      }
+      if (minV !== null && n < minV - 1e-7) {
+        if (el) el.focus();
+        throw new Error("[" + label + "] " + minV + " 이상으로 입력해 주세요");
+      }
+      if (maxV !== null && n > maxV + 1e-7) {
+        if (el) el.focus();
+        throw new Error("[" + label + "] " + maxV + " 이하로 입력해 주세요");
+      }
+      return n;
+    }
+
+    function collectCriteriaPayloadFromForm() {
+      var aeType = {
+        gapCut: readReqNumField("c_ae_gapCut", "1. 우위 판정 격차", 0.01, 6),
+        awareBase: readReqNumField("c_ae_awareBase", "1. 체화·일치 최소 인식", 1, 7),
+        execBase: readReqNumField("c_ae_execBase", "1. 체화·일치 최소 실행", 1, 7)
+      };
+
+      var exLblEl = document.getElementById("c_rd_exLabel");
+      var exLbl = exLblEl.value.trim();
+      if (!exLbl) {
+        exLblEl.focus();
+        throw new Error("[2. 예외 라벨 문구]를 입력해 주세요");
+      }
+      var round = {
+        r1Cut: readReqNumField("c_rd_r1Cut", "2. R1 충족 기준", 1, 7),
+        r2Cut: readReqNumField("c_rd_r2Cut", "2. R2 충족 기준", 1, 7),
+        r3Cut: readReqNumField("c_rd_r3Cut", "2. R3 충족 기준", 1, 7),
+        exceptionLabel: exLbl
+      };
+
+      var aeBand = {
+        embodiedExecHigh: readReqNumField("c_bd_embodiedHigh", "3. 체화·일치 실행 상위", 1, 7),
+        awareDomHigh: readReqNumField("c_bd_awareHigh", "3. 인식우위 인식 상위", 1, 7),
+        awareDomMid: readReqNumField("c_bd_awareMid", "3. 인식우위 인식 중위 하한", 1, 7),
+        execDomHigh: readReqNumField("c_bd_execHigh", "3. 실행우위 실행 상위", 1, 7),
+        baseBuildAwareCut: readReqNumField("c_bd_baseAware", "3. 기반구축 인식 구분점", 1, 7),
+        baseBuildExecCut: readReqNumField("c_bd_baseExec", "3. 기반구축 실행 구분점", 1, 7)
+      };
+      if (!(aeBand.awareDomHigh > aeBand.awareDomMid + 1e-7)) {
+        document.getElementById("c_bd_awareHigh").focus();
+        throw new Error("[3. 인식우위 구간] 인식 상위 기준은 중위 하한 기준보다 커야 합니다");
+      }
+
+      var rtGapRef = {
+        diffCut: readReqNumField("c_rt_diffCut", "4. RT 평균 격차 비교 기준", 0.01, 6)
+      };
+
+      var keywordTier = {
+        highCut: readReqNumField("c_kw_highCut", "5. 키워드 '높음' 기준", 1, 7),
+        midCut: readReqNumField("c_kw_midCut", "5. 키워드 '중간' 하한 기준", 1, 7)
+      };
+      if (!(keywordTier.highCut > keywordTier.midCut + 1e-7)) {
+        document.getElementById("c_kw_highCut").focus();
+        throw new Error("[5. 키워드 구간] '높음' 기준은 '중간' 하한 기준보다 커야 합니다");
+      }
+
+      var compSummary = {
+        spreadCut: readReqNumField("c_cs_spreadCut", "6. 4역량 편차 '두드러짐' 기준", 0.01, 6),
+        allHighMin: readReqNumField("c_cs_allHighMin", "6. 4역량 '모두 높음' 기준", 1, 7),
+        allLowMax: readReqNumField("c_cs_allLowMax", "6. 4역량 '모두 낮음' 기준", 1, 7)
+      };
+      if (compSummary.allHighMin < compSummary.allLowMax - 1e-7) {
+        document.getElementById("c_cs_allHighMin").focus();
+        throw new Error("[6. 4역량 요약] '모두 높음' 기준은 '모두 낮음' 기준 이상이어야 합니다");
+      }
+
+      var r1Pts = readReqNumField("c_sp_r1Pts", "7. 1순위 배점", 0, 100);
+      var r2Pts = readReqNumField("c_sp_r2Pts", "7. 2순위 배점", 0, 100);
+      var r3Pts = readReqNumField("c_sp_r3Pts", "7. 3순위 배점", 0, 100);
+      var r4Pts = readReqNumField("c_sp_r4Pts", "7. 4순위 배점", 0, 100);
+      if (!(r1Pts > r2Pts && r2Pts > r3Pts && r3Pts > r4Pts)) {
+        document.getElementById("c_sp_r1Pts").focus();
+        throw new Error("[7. 다면 순위 배점] 1순위 > 2순위 > 3순위 > 4순위 순서로 커야 합니다");
+      }
+      var topCut = Math.round(readReqNumField("c_sp_topCut", "7. 상위권 인정 순위", 1, 3));
+      var showBothLow = document.getElementById("c_sp_showBothLow").checked;
+      var bothLowLbl = document.getElementById("c_sp_bothLowLabel").value.trim();
+      if (showBothLow && !bothLowLbl) {
+        document.getElementById("c_sp_bothLowLabel").focus();
+        throw new Error("[7. 하위권 표기 라벨]을 입력해 주세요");
+      }
+
+      var enOverall = document.getElementById("c_gc_enOverall").checked;
+      var enRole = document.getElementById("c_gc_enRole").checked;
+      var enTeam = document.getElementById("c_gc_enTeam").checked;
+      var pCutRaw = document.getElementById("c_gc_personalCut").value.trim();
+      if (!enOverall && !enRole && !enTeam && pCutRaw !== "") {
+        enOverall = true;
+      }
+      var anyPersonal = enOverall || enRole || enTeam;
+      var personalCut = anyPersonal ? readReqNumField("c_gc_personalCut", "8. 개인 vs 비교집단 차이 기준", 0.01, 6) : null;
+
+      var tCutRaw = document.getElementById("c_gc_teamCut").value.trim();
+      var enTeamVsTeam = document.getElementById("c_gc_enTeamVsTeam").checked || (tCutRaw !== "");
+      var teamCut = enTeamVsTeam ? readReqNumField("c_gc_teamCut", "8. 팀 간 비교 차이 기준", 0.01, 6) : null;
+
+      var rCutRaw = document.getElementById("c_gc_roleCut").value.trim();
+      var enRoleVsRole = document.getElementById("c_gc_enRoleVsRole").checked || (rCutRaw !== "");
+      var roleCut = enRoleVsRole ? readReqNumField("c_gc_roleCut", "8. 시니어 vs 주니어 차이 기준", 0.01, 6) : null;
+
+      return {
+        aeType: aeType,
+        round: round,
+        aeBand: aeBand,
+        rtGapRef: rtGapRef,
+        keywordTier: keywordTier,
+        compSummary: compSummary,
+        selfVsPeer: {
+          rank1Pts: r1Pts,
+          rank2Pts: r2Pts,
+          rank3Pts: r3Pts,
+          rank4Pts: r4Pts,
+          topRankCut: topCut,
+          showBothLow: showBothLow,
+          bothLowLabel: bothLowLbl || "확실한 성장 영역"
+        },
+        groupCompare: {
+          enablePersonalVsOverall: enOverall,
+          enablePersonalVsRole: enRole,
+          enablePersonalVsTeam: enTeam,
+          personalDiffCut: personalCut,
+          enableTeamVsTeam: enTeamVsTeam,
+          teamDiffCut: teamCut,
+          enableRoleVsRole: enRoleVsRole,
+          roleDiffCut: roleCut
+        }
+      };
+    }
+
+    function saveCriteriaAndRunAnalysis() {
+      var payload = null;
+      try {
+        payload = collectCriteriaPayloadFromForm();
+      } catch (e) {
+        toast(e.message);
+        return;
+      }
+
+      admRun(function(r) {
+        r.apiAdminSaveAnalysisCriteria(ADM_PW, payload, ADM_VIEW_MODE);
+      }, "입력한 기준 수치로 분석이 시작되었어요!", function() {
+        setAdmTab(5);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function resetSavedCriteriaLock() {
+      askConfirm(
+        "분석 기준 초기화 (다시 잠금)",
+        "저장된 분석 기준 수치를 삭제하고 리포트·집단 비교를 다시 잠금(회색 비활성) 상태로 되돌릴까요?\n원본 설문 응답 데이터는 그대로 유지됩니다.",
+        "초기화 및 잠금",
+        function() {
+          admRun(function(r) {
+            r.apiAdminClearAnalysisCriteria(ADM_PW, ADM_VIEW_MODE);
+          }, "분석 기준을 초기화하고 리포트를 잠금 상태로 전환했어요");
+        },
+        true
+      );
+    }
+
+    function exportCriteriaAnalysisToSheet() {
+      if (!ADM || !ADM.analysisConfigured) {
+        toast("분석 기준 숫자를 먼저 입력·저장한 뒤에 내보낼 수 있습니다");
+        return;
+      }
+      admRun(function(r) {
+        r.apiAdminExportAnalysisSheet(ADM_PW, ADM_VIEW_MODE);
+      }, null, function(res) {
+        if (res && res.sheetTitle) {
+          toast("구글 시트 '" + res.sheetTitle + "' 탭으로 분석 결과를 내보냈어요");
+        }
+      });
+    }
+
+    /* ---------------- 탭 5: 개인별 기준 기반 분석 결과 렌더링 (비시각화·수치/판정 중심) ---------------- */
+    function fNum(v) {
+      var n = Number(v);
+      return isFinite(n) ? n.toFixed(2) : "-";
+    }
+
+    function fmtSigned(v) {
+      var n = Number(v);
+      if (!isFinite(n)) return "-";
+      return (n > 0 ? "+" : "") + n.toFixed(2);
+    }
+
+    function verdictChipHtml(verdict) {
+      if (!verdict || verdict === "-") return '<span class="caption">-</span>';
+      if (verdict === "높음" || verdict === "확실한 강점" || verdict === "체화·일치") {
+        return '<span class="chip chip-done">' + esc(verdict) + '</span>';
+      }
+      if (verdict === "나만 모르는 강점" || verdict === "인식우위" || verdict === "두드러짐" || verdict === "모두 높음") {
+        return '<span class="chip chip-purple">' + esc(verdict) + '</span>';
+      }
+      if (verdict === "덜 드러난 강점" || verdict === "실행우위" || verdict === "중간") {
+        return '<span class="chip chip-amber">' + esc(verdict) + '</span>';
+      }
+      if (verdict === "낮음" || verdict === "기반구축" || verdict === "모두 낮음" || verdict === "RT보다 큼") {
+        return '<span class="chip chip-red">' + esc(verdict) + '</span>';
+      }
+      return '<span class="chip chip-gray">' + esc(verdict) + '</span>';
+    }
+
+    function roundChipHtml(code, isEx, label) {
+      if (isEx || code === "EXCEPTION") return '<span class="chip chip-red">' + esc(label) + '</span>';
+      if (code === "R3") return '<span class="chip chip-done">' + esc(label) + '</span>';
+      if (code === "R2") return '<span class="chip chip-purple">' + esc(label) + '</span>';
+      if (code === "R1") return '<span class="chip chip-amber">' + esc(label) + '</span>';
+      return '<span class="chip chip-gray">' + esc(label) + '</span>';
+    }
+
+    function sumKpiHtml(lbl, valHtml) {
+      return (
+        '<div class="sum-kpi">' +
+          '<div class="sum-kpi-lbl">' + esc(lbl) + '</div>' +
+          '<div class="sum-kpi-val">' + valHtml + '</div>' +
+        '</div>'
+      );
+    }
+
+    function initAnalysisPersonSelect() {
+      var sel = document.getElementById("anPersonSel");
+      if (!sel || !ADM) return;
+      var prev = sel.value;
+      var list = ADM.memberMatrix || [];
+      if (list.length === 0) {
+        sel.innerHTML = '<option value="">부원이 없습니다</option>';
+        return;
+      }
+
+      sel.innerHTML = TEAM_LIST.concat(["기타"]).map(function(t) {
+        var members = list.filter(function(m) { return teamBucket(m.team) === t; });
+        if (members.length === 0) return "";
+        return '<optgroup label="' + esc(t) + '">' + members.map(function(m) {
+          return '<option value="' + esc(m.name) + '">' +
+            esc(m.name) + ' · ' + esc(m.position) +
+            (m.selfCompleted ? '' : ' (자가 미제출)') +
+          '</option>';
+        }).join("") + '</optgroup>';
+      }).join("");
+
+      var names = list.map(function(m) { return m.name; });
+      if (prev && names.indexOf(prev) !== -1) sel.value = prev;
+      else sel.selectedIndex = 0;
+    }
+
+    function renderIndividualAnalysisView() {
+      var box = document.getElementById("anPersonReportBox");
+      if (!box) return;
+      if (!ADM || !ADM.analysisConfigured || !ADM.analysisResults) {
+        box.innerHTML = "";
+        return;
+      }
+
+      var c = ADM.analysisCriteria;
+      document.getElementById("anAppliedTimestamp").textContent =
+        "기준 적용 시각: " + (c.updatedAt || "-");
+
+      var selName = document.getElementById("anPersonSel").value;
+      var ind = ADM.analysisResults.individuals[selName];
+      if (!ind) {
+        box.innerHTML = '<div class="caption" style="padding:20px 2px;">조회할 부원을 선택해 주세요.</div>';
+        return;
+      }
+
+      var sa = ind.selfAnalysis;
+      var pa = ind.peerAnalysis;
+
+      var html =
+        '<div style="padding:18px 20px; border-radius:18px; background:var(--primary-soft);">' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">' +
+            '<span class="chip" style="background:#fff; color:var(--primary-text);">' + esc(ind.team) + '</span>' +
+            '<span class="chip" style="background:#fff; color:var(--text-2);">' + esc(ind.role + " · " + ind.position) + '</span>' +
+          '</div>' +
+          '<div style="font-size:19.5px; font-weight:800; color:var(--text-1);">' + esc(ind.name) + ' 님 기준 기반 분석 결과</div>' +
+          '<div class="caption" style="margin-top:3px;">' +
+            '자가진단: ' + (sa ? ('제출 완료 (' + esc(sa.submittedAt) + ')') : '미제출') +
+            ' · 받은 유효 다면평가: ' + pa.validCount + '건' +
+          '</div>' +
+        '</div>';
+
+      if (!sa) {
+        html +=
+          '<div class="sec-banner"><span>자가진단 분석</span></div>' +
+          '<div style="padding:10px 4px; font-size:13.5px; color:var(--text-3);">아직 자가진단을 제출하지 않아 자가진단 및 자가-다면 교차 판정이 산출되지 않았습니다.</div>';
+      } else {
+        // 1) 종합 판정 요약
+        var rtRefTxt = sa.overallRtGapRef.applicable
+          ? (esc(sa.overallRtGapRef.label) + ' <span class="caption">(격차차이 ' + fmtSigned(sa.overallRtGapRef.diffVsRtGap) + ')</span>')
+          : '<span class="caption">' + esc(sa.overallRtGapRef.label) + '</span>';
+
+        html += '<div class="sec-banner"><span>① 자가진단 종합 판정 요약</span><span class="caption">입력 기준 1 · 2 · 3 · 4 · 6번 적용</span></div>';
+        html +=
+          '<div class="sum-kpi-grid">' +
+            sumKpiHtml("자가 종합 / 인식 / 실행",
+              fNum(sa.totalAvg) + ' <span class="caption">(인식 ' + fNum(sa.awareAvg) + ' · 실행 ' + fNum(sa.execAvg) + ' · 격차 ' + fmtSigned(sa.gapAvg) + ')</span>') +
+            sumKpiHtml("[1·3번] 인식-실행 유형 · 구간",
+              verdictChipHtml(sa.overallAe.type) + '<div class="caption" style="margin-top:4px; font-weight:700;">' + esc(sa.overallAe.band) + '</div>') +
+            sumKpiHtml("[2번] 종합 라운드 도달",
+              roundChipHtml(sa.overallRound.code, sa.overallRound.isException, sa.overallRound.label) +
+              '<div class="caption" style="margin-top:4px;">R1 ' + fNum(sa.r1Avg) + ' / R2 ' + fNum(sa.r2Avg) + ' / R3 ' + fNum(sa.r3Avg) + '</div>') +
+            sumKpiHtml("[4번] 인식우위 시 RT 격차 참고", rtRefTxt) +
+            sumKpiHtml("[6번] 4역량 편차 · 수준 요약",
+              '편차: ' + verdictChipHtml(sa.compFourSummary.spreadVerdict) + ' <span class="caption">(' + fNum(sa.compFourSummary.spread) + ')</span>' +
+              '<div style="margin-top:4px;">수준: ' + verdictChipHtml(sa.compFourSummary.levelVerdict) + '</div>') +
+          '</div>';
+
+        // 2) [7번 기준] 자가진단 vs 다면평가 1~4순위 교차 매칭
+        html +=
+          '<div class="sec-banner">' +
+            '<span>② 자가 순위 vs 동료 다면평가 순위 매칭</span>' +
+            '<span class="caption">배점 ' + [c.selfVsPeer.rank1Pts, c.selfVsPeer.rank2Pts, c.selfVsPeer.rank3Pts, c.selfVsPeer.rank4Pts].join("/") + '점 · 상위 1~' + c.selfVsPeer.topRankCut + '위 기준</span>' +
+          '</div>';
+
+        if (ind.hasPeerData) {
+          var activeBadges = ind.selfVsPeerMatrix.filter(function(m) { return m.included && m.verdict; });
+          html +=
+            '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">' +
+              (activeBadges.length > 0
+                ? activeBadges.map(function(m) {
+                    return '<div style="background:var(--surface-sub); border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-size:13px;">' +
+                      '<strong>' + esc(m.competency) + '</strong> · ' + verdictChipHtml(m.verdict) +
+                    '</div>';
+                  }).join("")
+                : '<span class="caption">표기 대상 강점 항목 없음</span>') +
+            '</div>';
+        }
+
+        html +=
+          '<div class="table-box"><table class="adm-tbl">' +
+            '<thead><tr>' +
+              '<th>역량</th><th>자가 종합 (실행)</th><th>자가 순위</th><th>동료 합산 점수</th><th>동료 1순위 지목</th><th>동료 순위</th><th>자가 vs 다면 판정</th>' +
+            '</tr></thead><tbody>' +
+            ind.selfVsPeerMatrix.map(function(m) {
+              var sRankTxt = m.selfRank + "위" + (m.selfRankTied ? " (공동)" : "");
+              var pRankTxt = ind.hasPeerData ? (m.peerRank + "위" + (m.peerRankTied ? " (공동)" : "")) : "-";
+              var verdictCell = !ind.hasPeerData
+                ? '<span class="caption">다면평가 미수집</span>'
+                : (m.included ? verdictChipHtml(m.verdict) : '<span class="caption">- (양쪽 하위권 미표기)</span>');
+              return (
+                '<tr>' +
+                  '<td class="nowrap"><strong>' + esc(m.competency) + '</strong></td>' +
+                  '<td class="nowrap"><strong>' + fNum(m.selfTotal) + '</strong> <span class="caption">(' + fNum(m.selfExec) + ')</span></td>' +
+                  '<td class="nowrap">' + esc(sRankTxt) + '</td>' +
+                  '<td class="nowrap">' + (ind.hasPeerData ? (m.peerPoints + "점") : "-") + '</td>' +
+                  '<td class="nowrap">' + (ind.hasPeerData ? (m.peerR1Count + "회") : "-") + '</td>' +
+                  '<td class="nowrap">' + esc(pRankTxt) + '</td>' +
+                  '<td class="nowrap">' + verdictCell + '</td>' +
+                '</tr>'
+              );
+            }).join("") +
+          '</tbody></table></div>';
+
+        // 3) [1·2·3·4번 기준] 4대 역량별 상세 판정표
+        html += '<div class="sec-banner"><span>③ 4대 역량별 상세 기준 판정</span><span class="caption">유형 · 문장 구간 · 라운드 도달 · RT격차 참고</span></div>';
+        html +=
+          '<div class="table-box"><table class="adm-tbl">' +
+            '<thead><tr>' +
+              '<th>역량</th><th>종합</th><th>인식 / 실행 (격차)</th><th>인식-실행 유형 · 세부 구간</th><th>R1 / R2 / R3</th><th>라운드 도달 판정</th><th>인식우위 시 RT격차 비교</th>' +
+            '</tr></thead><tbody>' +
+            COMP_ORDER.map(function(compName) {
+              var cd = sa.competencies[compName];
+              var rtCell = cd.rtGapRef.applicable
+                ? (verdictChipHtml(cd.rtGapRef.label) + ' <span class="caption">(' + fmtSigned(cd.rtGapRef.diffVsRtGap) + ')</span>')
+                : '<span class="caption">-</span>';
+              return (
+                '<tr>' +
+                  '<td class="nowrap"><strong>' + esc(compName) + '</strong></td>' +
+                  '<td class="nowrap"><strong>' + fNum(cd.total) + '</strong></td>' +
+                  '<td class="nowrap">' + fNum(cd.aware) + ' / ' + fNum(cd.exec) + ' <span class="caption">(' + fmtSigned(cd.gap) + ')</span></td>' +
+                  '<td class="nowrap">' + verdictChipHtml(cd.aeType) + ' <span style="font-size:12px; font-weight:700; color:var(--text-2);">' + esc(cd.aeBand) + '</span></td>' +
+                  '<td class="nowrap">' + fNum(cd.r1) + ' / ' + fNum(cd.r2) + ' / ' + fNum(cd.r3) + '</td>' +
+                  '<td class="nowrap">' + roundChipHtml(cd.roundCode, cd.roundIsException, cd.roundLabel) + '</td>' +
+                  '<td class="nowrap">' + rtCell + '</td>' +
+                '</tr>'
+              );
+            }).join("") +
+          '</tbody></table></div>';
+
+        // 4) [5번 & 2번 기준] 12개 키워드별 구간 및 다음 라운드 행동 기준
+        html +=
+          '<div class="sec-banner">' +
+            '<span>④ 12개 키워드 구간 판정 및 다음 라운드 행동 기준</span>' +
+            '<span class="caption">높음 ≥ ' + fNum(c.keywordTier.highCut) + ' / 중간 ≥ ' + fNum(c.keywordTier.midCut) + '</span>' +
+          '</div>';
+        html +=
+          '<div class="table-box"><table class="adm-tbl">' +
+            '<thead><tr>' +
+              '<th>역량</th><th>키워드</th><th>종합</th><th>구간(5번)</th><th>인식 / 실행</th><th>유형</th><th>R1 / R2 / R3</th><th>라운드 판정</th><th>다음 라운드 행동 기준</th>' +
+            '</tr></thead><tbody>' +
+            sa.keywords.map(function(k) {
+              var nextChip = k.roundCode === "R3" ? "R3 유지" : k.nextTarget;
+              return (
+                '<tr>' +
+                  '<td class="nowrap caption" style="font-weight:700;">' + esc(k.competency) + '</td>' +
+                  '<td class="nowrap"><strong>' + esc(k.keyword) + '</strong></td>' +
+                  '<td class="nowrap"><strong>' + fNum(k.total) + '</strong></td>' +
+                  '<td class="nowrap">' + verdictChipHtml(k.tier) + '</td>' +
+                  '<td class="nowrap">' + fNum(k.aware) + ' / ' + fNum(k.exec) + '</td>' +
+                  '<td class="nowrap">' + verdictChipHtml(k.aeType) + '</td>' +
+                  '<td class="nowrap">' + fNum(k.r1) + ' / ' + fNum(k.r2) + ' / ' + fNum(k.r3) + '</td>' +
+                  '<td class="nowrap">' + roundChipHtml(k.roundCode, k.roundIsException, k.roundLabel) + '</td>' +
+                  '<td style="min-width:250px; font-size:12.5px; line-height:1.5;">' +
+                    '<span class="chip chip-purple" style="margin-right:5px;">' + esc(nextChip) + '</span>' + esc(k.guide || "-") +
+                  '</td>' +
+                '</tr>'
+              );
+            }).join("") +
+          '</tbody></table></div>';
+
+        // 5) [8번 기준] 개인 vs 비교집단 (기준이 활성화된 축이 있을 때만 표시!)
+        if (sa.personalComparisons && sa.personalComparisons.length > 0) {
+          html +=
+            '<div class="sec-banner">' +
+              '<span>⑤ 비교집단 대비 수준 판정 (8번 기준)</span>' +
+              '<span class="caption">차이 기준: ±' + fNum(c.groupCompare.personalDiffCut) + '점</span>' +
+            '</div>';
+          html +=
+            '<div class="table-box"><table class="adm-tbl">' +
+              '<thead><tr>' +
+                '<th>비교 집단</th><th>종합 대비</th>' +
+                COMP_ORDER.map(function(cn) { return '<th>' + esc(cn) + '</th>'; }).join("") +
+              '</tr></thead><tbody>' +
+              sa.personalComparisons.map(function(pc) {
+                return (
+                  '<tr>' +
+                    '<td class="nowrap"><strong>' + esc(pc.axisLabel) + '</strong><div class="caption">평균 ' + fNum(pc.benchTotalAvg) + '</div></td>' +
+                    '<td class="nowrap">' + verdictChipHtml(pc.overallVerdict) + ' <span class="caption">(' + fmtSigned(pc.overallDiff) + ')</span></td>' +
+                    COMP_ORDER.map(function(cn) {
+                      var cj = pc.competencies[cn];
+                      return '<td class="nowrap">' + verdictChipHtml(cj.verdict) + ' <span class="caption">(' + fmtSigned(cj.diff) + ')</span></td>';
+                    }).join("") +
+                  '</tr>'
+                );
+              }).join("") +
+            '</tbody></table></div>';
+        }
+      }
+
+      // 6) 받은 동료 다면평가 상세 (1~4순위 내역 + 잘/덜 드러난 키워드 + 1순위 행동 사례)
+      html += buildIndividualPeerSectionHtml(pa);
+      box.innerHTML = html;
+    }
+
+    function buildIndividualPeerSectionHtml(pa) {
+      var canceledCnt = pa.totalCount - pa.validCount;
+      var html =
+        '<div class="sec-banner">' +
+          '<span>받은 동료 다면평가 상세 · 유효 ' + pa.validCount + '건' + (canceledCnt > 0 ? (' (취소 ' + canceledCnt + '건 별도)') : '') + '</span>' +
+          '<span class="caption">1~4순위 지목 분포 및 잘·덜 드러난 행동 키워드</span>' +
+        '</div>';
+
+      if (pa.totalCount === 0) {
+        return html + '<div style="padding:8px 4px; font-size:13.5px; color:var(--text-3);">아직 받은 다면평가가 없습니다.</div>';
+      }
+
+      if (pa.validCount > 0) {
+        html +=
+          '<div class="table-box" style="margin-bottom:14px;"><table class="adm-tbl">' +
+            '<thead><tr>' +
+              '<th>동료 순위</th><th>역량</th><th>합산 점수</th><th>1순위(잘 드러남)</th><th>2순위</th><th>3순위</th><th>4순위(덜 드러남)</th>' +
+            '</tr></thead><tbody>' +
+            pa.rankings.map(function(rk) {
+              var rTxt = rk.rank ? (rk.rank + "위" + (rk.isTied ? " (공동)" : "")) : "-";
+              return (
+                '<tr>' +
+                  '<td class="nowrap"><strong>' + esc(rTxt) + '</strong></td>' +
+                  '<td class="nowrap"><strong>' + esc(rk.competency) + '</strong></td>' +
+                  '<td class="nowrap"><strong>' + rk.points + '점</strong></td>' +
+                  '<td>' + rk.r1Cnt + '회</td>' +
+                  '<td>' + rk.r2Cnt + '회</td>' +
+                  '<td>' + rk.r3Cnt + '회</td>' +
+                  '<td>' + rk.r4Cnt + '회</td>' +
+                '</tr>'
+              );
+            }).join("") +
+          '</tbody></table></div>';
+
+        var bestKwList = Object.keys(pa.bestKeywordCounts || {}).map(function(k) {
+          return { k: k, n: pa.bestKeywordCounts[k] };
+        }).sort(function(a, b) { return b.n - a.n; });
+
+        var leastKwList = Object.keys(pa.leastKeywordCounts || {}).map(function(k) {
+          return { k: k, n: pa.leastKeywordCounts[k] };
+        }).sort(function(a, b) { return b.n - a.n; });
+
+        html +=
+          '<div class="crit-grid" style="margin:0 0 14px;">' +
+            '<div style="background:var(--surface-sub); border:1px solid var(--line); border-radius:14px; padding:12px 14px;">' +
+              '<div style="font-size:12.5px; font-weight:800; color:var(--primary-text); margin-bottom:6px;">잘 드러난 역량(1순위) 선택 키워드</div>' +
+              (bestKwList.length
+                ? '<div style="display:flex; flex-wrap:wrap; gap:6px;">' + bestKwList.map(function(p) {
+                    return '<span class="chip chip-purple">' + esc(p.k) + ' ' + p.n + '회</span>';
+                  }).join("") + '</div>'
+                : '<span class="caption">-</span>') +
+            '</div>' +
+            '<div style="background:var(--surface-sub); border:1px solid var(--line); border-radius:14px; padding:12px 14px;">' +
+              '<div style="font-size:12.5px; font-weight:800; color:var(--amber-dark); margin-bottom:6px;">덜 드러난 역량(4순위) 선택 키워드</div>' +
+              (leastKwList.length
+                ? '<div style="display:flex; flex-wrap:wrap; gap:6px;">' + leastKwList.map(function(p) {
+                    return '<span class="chip chip-amber">' + esc(p.k) + ' ' + p.n + '회</span>';
+                  }).join("") + '</div>'
+                : '<span class="caption">-</span>') +
+            '</div>' +
+          '</div>';
+      }
+
+      var sortedEps = (pa.episodes || []).slice().sort(function(a, b) {
+        return String(b.timestampStr).localeCompare(String(a.timestampStr));
+      });
+
+      html += sortedEps.map(function(ep) {
+        var canceled = ep.status === "취소";
+        var rankChain = (ep.rank2 && ep.rank3 && ep.rank4)
+          ? ("1위 " + ep.rank1 + " → 2위 " + ep.rank2 + " → 3위 " + ep.rank3 + " → 4위 " + ep.rank4)
+          : ("1위 " + ep.rank1);
+        return (
+          '<div style="padding:14px 16px; border-radius:14px; background:var(--surface-sub); border:1px solid var(--line); margin-bottom:8px;' + (canceled ? ' opacity:0.55;' : '') + '">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+              '<div style="font-size:13px; font-weight:800; color:var(--text-1);">' +
+                esc(rankChain) + (canceled ? ' <span class="chip chip-red">취소</span>' : '') +
+              '</div>' +
+              '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
+                '<span class="caption">' + esc(ep.evaluatorName + " (" + (ep.evaluatorTeam || "-") + ") · " + ep.timestampStr) + '</span>' +
+                '<button type="button" class="btn btn-gray btn-sm" data-row="' + ep.sheetRow + '" data-next="' + (canceled ? "유효" : "취소") + '" onclick="togglePeerStatus(this.dataset.row, this.dataset.next)">' +
+                  (canceled ? "유효로 복원" : "취소 처리") +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;">' +
+              (ep.bestKeywordsShort ? '<span class="chip chip-purple">잘 드러남(' + esc(ep.rank1) + '): ' + esc(ep.bestKeywordsShort) + '</span>' : '') +
+              (ep.leastKeywordsShort ? '<span class="chip chip-amber">덜 드러남(' + esc(ep.rank4) + '): ' + esc(ep.leastKeywordsShort) + '</span>' : '') +
+            '</div>' +
+            (ep.episode ? '<div style="margin-top:8px; font-size:13.5px; line-height:1.6; color:var(--text-1);">' + esc(ep.episode) + '</div>' : '') +
+          '</div>'
+        );
+      }).join("");
+
+      return html;
+    }
+
+    /* ---------------- 탭 6: 집단 비교 결과 렌더링 (8번 기준에서 활성·입력된 비교 축만 출력) ---------------- */
+    function renderGroupComparisonView() {
+      var box = document.getElementById("anGroupCompareBox");
+      if (!box) return;
+      if (!ADM || !ADM.analysisConfigured || !ADM.analysisResults) {
+        box.innerHTML = "";
+        return;
+      }
+
+      var gcRes = ADM.analysisResults.groupComparisons || {};
+      var tv = gcRes.teamVsTeam;
+      var rv = gcRes.roleVsRole;
+
+      if (!tv && !rv) {
+        box.innerHTML =
+          '<div class="locked-placeholder">' +
+            '<div style="font-size:15.5px; font-weight:800; margin-bottom:6px;">활성화된 집단 간 비교 항목이 없습니다</div>' +
+            '<div class="caption">④ 분석 기준 설정의 [8. 집단 비교]에서 팀 간 비교 또는 시니어 vs 주니어 기준 숫자를 입력·저장하면 결과가 표시됩니다.</div>' +
+          '</div>';
+        return;
+      }
+
+      var html = "";
+
+      // 1) 팀 간 비교 (기준 숫자가 입력된 경우에만)
+      if (tv) {
+        html +=
+          '<div class="sec-banner" style="margin-top:0;">' +
+            '<span>① 4개 팀 vs RT 전체 평균 비교</span>' +
+            '<span class="caption">적용 기준: ±' + fNum(tv.cut) + '점 · 전체 응답 ' + tv.overallCount + '명</span>' +
+          '</div>';
+
+        if (tv.overallCount === 0) {
+          html += '<div class="caption" style="padding:12px 4px;">아직 자가진단 응답 데이터가 없습니다.</div>';
+        } else {
+          html +=
+            '<div class="table-box"><table class="adm-tbl">' +
+              '<thead><tr>' +
+                '<th>소속 팀</th><th>응답</th><th>종합 평균</th><th>RT 전체 대비</th>' +
+                COMP_ORDER.map(function(c) { return '<th>' + esc(c) + '</th>'; }).join("") +
+              '</tr></thead><tbody>' +
+              tv.teams.map(function(tr) {
+                if (tr.count === 0) {
+                  return '<tr><td class="nowrap"><strong>' + esc(tr.teamName) + '</strong></td><td>0명</td><td colspan="' + (2 + COMP_ORDER.length) + '" class="caption">응답 없음</td></tr>';
+                }
+                return (
+                  '<tr>' +
+                    '<td class="nowrap"><strong>' + esc(tr.teamName) + '</strong></td>' +
+                    '<td class="nowrap">' + tr.count + '명</td>' +
+                    '<td class="nowrap"><strong>' + fNum(tr.totalAvg) + '</strong></td>' +
+                    '<td class="nowrap">' + verdictChipHtml(tr.vsOverall.verdict) + ' <span class="caption">(' + fmtSigned(tr.vsOverall.diff) + ')</span></td>' +
+                    COMP_ORDER.map(function(c) {
+                      var cj = tr.competencies[c];
+                      return '<td class="nowrap"><strong>' + fNum(cj.score) + '</strong> ' + verdictChipHtml(cj.verdict) + ' <span class="caption">(' + fmtSigned(cj.diffVsOverall) + ')</span></td>';
+                    }).join("") +
+                  '</tr>'
+                );
+              }).join("") +
+              '<tr style="background:var(--surface-sub);">' +
+                '<td class="nowrap"><strong>RT 전체 평균</strong></td>' +
+                '<td class="nowrap">' + tv.overallCount + '명</td>' +
+                '<td class="nowrap"><strong>' + fNum(tv.overallTotalAvg) + '</strong></td>' +
+                '<td>-</td>' +
+                COMP_ORDER.map(function(c) {
+                  return '<td class="nowrap"><strong>' + fNum(tv.overallCompetencies[c].total) + '</strong></td>';
+                }).join("") +
+              '</tr>' +
+            '</tbody></table></div>';
+
+          if (tv.pairwise && tv.pairwise.length > 0) {
+            html +=
+              '<div class="sec-banner">' +
+                '<span>② 팀 대 팀 (1:1 쌍별) 역량 비교 매트릭스</span>' +
+                '<span class="caption">앞 팀(기준) − 뒤 팀 차이 · ±' + fNum(tv.cut) + '점 기준 판정</span>' +
+              '</div>' +
+              '<div class="table-box"><table class="adm-tbl">' +
+                '<thead><tr>' +
+                  '<th>팀 대 팀 (기준팀 vs 비교팀)</th><th>종합 차이 · 판정</th>' +
+                  COMP_ORDER.map(function(c) { return '<th>' + esc(c) + '</th>'; }).join("") +
+                '</tr></thead><tbody>' +
+                tv.pairwise.map(function(pw) {
+                  return (
+                    '<tr>' +
+                      '<td class="nowrap"><strong>' + esc(pw.teamA) + '</strong> vs ' + esc(pw.teamB) + '</td>' +
+                      '<td class="nowrap">' + verdictChipHtml(pw.overallVerdictForA) + ' <span class="caption">(' + fmtSigned(pw.overallDiff) + ')</span></td>' +
+                      COMP_ORDER.map(function(c) {
+                        var cp = pw.competencies[c];
+                        return '<td class="nowrap">' + verdictChipHtml(cp.verdict) + ' <span class="caption">(' + fmtSigned(cp.diff) + ')</span></td>';
+                      }).join("") +
+                    '</tr>'
+                  );
+                }).join("") +
+              '</tbody></table></div>';
+          }
+        }
+      }
+
+      // 2) 직급 간 비교: 시니어 vs 주니어 (기준 숫자가 입력된 경우에만)
+      if (rv) {
+        html +=
+          '<div class="sec-banner"' + (!tv ? ' style="margin-top:0;"' : '') + '>' +
+            '<span>' + (tv ? '③' : '①') + ' 시니어 vs 주니어 역량 비교</span>' +
+            '<span class="caption">적용 기준: ±' + fNum(rv.cut) + '점 · 시니어 ' + rv.seniorCount + '명 / 주니어 ' + rv.juniorCount + '명</span>' +
+          '</div>';
+
+        if (!rv.hasBothRoles) {
+          html += '<div class="caption" style="padding:12px 4px;">시니어와 주니어 양측 모두 1명 이상 자가진단 응답이 수집되면 비교표가 표시됩니다.</div>';
+        } else {
+          var flipVerdict = function(v) {
+            if (v === "높음") return "낮음";
+            if (v === "낮음") return "높음";
+            return v;
+          };
+          html +=
+            '<div class="table-box"><table class="adm-tbl">' +
+              '<thead><tr>' +
+                '<th>항목</th><th>시니어 평균 (' + rv.seniorCount + '명)</th><th>주니어 평균 (' + rv.juniorCount + '명)</th><th>차이 (시니어 − 주니어)</th><th>시니어 기준 판정</th><th>주니어 기준 판정</th>' +
+              '</tr></thead><tbody>' +
+              '<tr style="background:var(--surface-sub);">' +
+                '<td class="nowrap"><strong>종합 평균</strong></td>' +
+                '<td class="nowrap"><strong>' + fNum(rv.seniorTotalAvg) + '</strong></td>' +
+                '<td class="nowrap"><strong>' + fNum(rv.juniorTotalAvg) + '</strong></td>' +
+                '<td class="nowrap"><strong>' + fmtSigned(rv.overallDiffSeniorMinusJunior) + '</strong></td>' +
+                '<td class="nowrap">' + verdictChipHtml(rv.overallVerdictForSenior) + '</td>' +
+                '<td class="nowrap">' + verdictChipHtml(flipVerdict(rv.overallVerdictForSenior)) + '</td>' +
+              '</tr>' +
+              COMP_ORDER.map(function(c) {
+                var cd = rv.competencies[c];
+                return (
+                  '<tr>' +
+                    '<td class="nowrap"><strong>' + esc(c) + '</strong></td>' +
+                    '<td class="nowrap">' + fNum(cd.seniorScore) + '</td>' +
+                    '<td class="nowrap">' + fNum(cd.juniorScore) + '</td>' +
+                    '<td class="nowrap"><strong>' + fmtSigned(cd.diffSeniorMinusJunior) + '</strong></td>' +
+                    '<td class="nowrap">' + verdictChipHtml(cd.verdictForSenior) + '</td>' +
+                    '<td class="nowrap">' + verdictChipHtml(flipVerdict(cd.verdictForSenior)) + '</td>' +
+                  '</tr>'
+                );
+              }).join("") +
+            '</tbody></table></div>';
+        }
+      }
+
+      box.innerHTML = html;
+    }
+
+    /* ---------------- 탭 1: 제출 현황판 ---------------- */
+    function renderMatrix() {
+      if (!ADM) return;
+      var fTeam = document.getElementById("fTeam").value;
+      var fRole = document.getElementById("fRole").value;
+      var fDone = document.getElementById("fDone").value;
+      var isReady = Boolean(ADM.analysisConfigured);
+
+      var rows = ADM.memberMatrix.filter(function(m) {
+        if (fTeam !== "ALL" && m.team !== fTeam) return false;
+        if (fRole !== "ALL" && m.role !== fRole) return false;
+        if (fDone === "TODO" && m.allDone) return false;
+        if (fDone === "DONE" && !m.allDone) return false;
+        return true;
+      });
+
+      var tbody = document.getElementById("matrixTbody");
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:28px 10px; color:var(--text-3);">조건에 맞는 부원이 없습니다.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(m) {
+        var assigned = m.peerAssignedCount;
+        var doneCnt = m.peerCompletedCount;
+        var pct = assigned > 0 ? Math.round((doneCnt / assigned) * 100) : 100;
+        var peerDone = assigned === 0 || doneCnt >= assigned;
+        var reportBtnCls = isReady ? "btn btn-soft btn-sm" : "btn btn-locked btn-sm";
+        var reportBtnTitle = isReady ? (m.name + " 리포트 보기") : "분석 기준 입력 후 활성화됩니다";
+
+        return (
+          '<tr>' +
+            '<td class="nowrap"><strong>' + esc(m.name) + '</strong>' +
+              (m.allDone ? ' <span class="chip chip-done" style="margin-left:4px;">전체 완료</span>' : '') +
+            '</td>' +
+            '<td class="nowrap">' + esc(m.team) + ' · ' + esc(m.position) + '</td>' +
+            '<td>' + (m.selfCompleted ? '<span class="chip chip-done">완료</span>' : '<span class="chip chip-todo">미완료</span>') + '</td>' +
+            '<td class="nowrap caption">' + esc(m.selfTimestamp || "-") + '</td>' +
+            '<td class="nowrap">' +
+              '<div style="display:flex; align-items:center; gap:8px;">' +
+                '<span style="font-weight:800; color:' + (peerDone ? 'var(--green)' : 'var(--text-1)') + ';">' + doneCnt + ' / ' + assigned + '</span>' +
+                '<div class="bar-track" style="width:60px; height:6px;"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
+              '</div>' +
+            '</td>' +
+            '<td style="min-width:150px; font-size:12.5px; color:var(--text-2);">' +
+              (m.missingTargets.length ? esc(m.missingTargets.join(", ")) : '<span class="caption">-</span>') +
+            '</td>' +
+            '<td style="font-size:12.5px;">' +
+              (m.duplicateTargets.length ? '<span style="color:var(--orange); font-weight:700;">' + esc(m.duplicateTargets.join(", ")) + '</span>' : '<span class="caption">-</span>') +
+            '</td>' +
+            '<td><button type="button" class="' + reportBtnCls + '" title="' + esc(reportBtnTitle) + '" data-n="' + esc(m.name) + '" onclick="onClickPersonReport(this.dataset.n)">보기</button></td>' +
+          '</tr>'
+        );
+      }).join("");
+    }
+
+    /* ---------------- 탭 2: 제출 시각 로그 ---------------- */
+    function renderLogs() {
+      if (!ADM) return;
+      var q = document.getElementById("fLogQ").value.replace(/\s+/g, "").toUpperCase();
+      var type = document.getElementById("fLogType").value;
+
+      var rows = ADM.logs.filter(function(l) {
+        if (type !== "ALL" && l.type !== type) return false;
+        if (q) {
+          var hay = (String(l.actorName || "") + "|" + String(l.targetName || "")).toUpperCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      var tbody = document.getElementById("logTbody");
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px 10px; color:var(--text-3);">표시할 제출 기록이 없습니다.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(l) {
+        var isPeer = l.type === "다면평가";
+        var canceled = l.status === "취소";
+        var manage = "";
+        if (isPeer) {
+          manage +=
+            '<button type="button" class="btn btn-gray btn-sm" data-row="' + l.sheetRow + '" data-next="' + (canceled ? "유효" : "취소") + '" onclick="togglePeerStatus(this.dataset.row, this.dataset.next)">' +
+              (canceled ? "유효로 복원" : "취소 처리") +
+            '</button> ';
+        }
+        manage +=
+          '<button type="button" class="btn btn-red btn-sm" data-row="' + l.sheetRow + '" data-type="' + esc(l.type) + '" data-who="' + esc(l.actorName) + '" onclick="deleteLogRow(this.dataset.type, this.dataset.row, this.dataset.who)">삭제</button>';
+
+        return (
+          '<tr' + (canceled ? ' style="opacity:0.55;"' : '') + '>' +
+            '<td class="nowrap caption">' + esc(l.timestampStr) + '</td>' +
+            '<td class="nowrap">' +
+              (isPeer ? '<span class="chip chip-gray">다면평가</span>' : '<span class="chip chip-purple">자가진단</span>') +
+              (canceled ? ' <span class="chip chip-red">취소</span>' : '') +
+            '</td>' +
+            '<td class="nowrap"><strong>' + esc(l.actorName) + '</strong><div class="caption">' + esc(l.actorTeam || "-") + '</div></td>' +
+            '<td class="nowrap">' + esc(l.targetName) + '</td>' +
+            '<td style="min-width:280px; font-size:12.5px;">' +
+              '<div style="font-weight:700; color:var(--text-1);">' + esc(l.summary) + '</div>' +
+              (l.detail ? '<div style="margin-top:3px; color:var(--text-2); line-height:1.5;">' + esc(l.detail) + '</div>' : '') +
+            '</td>' +
+            '<td class="nowrap">' + manage + '</td>' +
+          '</tr>'
+        );
+      }).join("") +
+      (ADM.logs.length >= 350 ? '<tr><td colspan="6" class="caption" style="text-align:center; padding:14px;">최근 350건까지만 표시됩니다. 전체 기록은 원본 시트에서 확인해 주세요.</td></tr>' : '');
+    }
+
+    function togglePeerStatus(sheetRow, nextStatus) {
+      var rowNum = Number(sheetRow);
+      admRun(function(r) {
+        r.apiAdminTogglePeerStatus(ADM_PW, ADM_VIEW_MODE, rowNum, nextStatus);
+      }, nextStatus === "취소" ? "해당 다면평가를 취소 처리했어요" : "해당 다면평가를 유효로 복원했어요");
+    }
+
+    function deleteLogRow(logType, sheetRow, who) {
+      var rowNum = Number(sheetRow);
+      askConfirm(
+        "제출 기록 삭제",
+        "[" + modeLabel() + " · " + logType + "] " + who + " 님의 제출 기록(시트 " + rowNum + "행)을 삭제할까요?\n삭제한 행은 되돌릴 수 없습니다.",
+        "삭제",
+        function() {
+          admRun(function(r) {
+            r.apiAdminDeleteLogRow(ADM_PW, ADM_VIEW_MODE, logType, rowNum);
+          }, "제출 기록을 삭제했어요");
+        },
+        true
+      );
+    }
+
+    /* ---------------- 탭 3: 배정 · 모드 관리 ---------------- */
+    function initAssignEditor() {
+      var sel = document.getElementById("assignEvSel");
+      var prev = sel.value;
+      var list = ADM.rosterList || [];
+
+      if (list.length === 0) {
+        sel.innerHTML = '<option value="">배정 명단이 비어 있습니다</option>';
+        ASSIGN_SET = {};
+        document.getElementById("assignChipArea").innerHTML = '<div class="caption">명단이 없습니다. 아래 텍스트 일괄 편집이나 [기본 배정으로 초기화]를 이용해 주세요.</div>';
+        return;
+      }
+
+      sel.innerHTML = TEAM_LIST.concat(["기타"]).map(function(t) {
+        var members = list.filter(function(r) { return teamBucket(r.team) === t; });
+        if (members.length === 0) return "";
+        return '<optgroup label="' + esc(t) + '">' + members.map(function(r) {
+          return '<option value="' + esc(r.name) + '">' + esc(r.name) + ' (' + esc(r.role) + ' · 배정 ' + r.targets.length + '명)</option>';
+        }).join("") + '</optgroup>';
+      }).join("");
+
+      var names = list.map(function(r) { return r.name; });
+      if (prev && names.indexOf(prev) !== -1) sel.value = prev;
+      else sel.selectedIndex = 0;
+      loadAssignChips();
+    }
+
+    function loadAssignChips() {
+      var me = findRosterEntry(document.getElementById("assignEvSel").value);
+      ASSIGN_SET = {};
+      if (me) me.targets.forEach(function(t) { ASSIGN_SET[t] = true; });
+      renderAssignChips();
+    }
+
+    function renderAssignChips() {
+      var ev = document.getElementById("assignEvSel").value;
+      var area = document.getElementById("assignChipArea");
+      var list = ADM.rosterList || [];
+      if (!ev) { area.innerHTML = ""; return; }
+
+      var html =
+        '<div class="caption" style="margin:0 3px 8px;"><strong style="color:var(--primary-text);">' + esc(ev) + '</strong> 님의 평가 대상 ' +
+          Object.keys(ASSIGN_SET).length + '명 선택됨 · 저장 버튼을 눌러야 시트에 반영됩니다</div>';
+
+      html += TEAM_LIST.concat(["기타"]).map(function(t) {
+        var members = list.filter(function(r) { return r.name !== ev && teamBucket(r.team) === t; });
+        if (members.length === 0) return "";
+        return (
+          '<div style="margin-bottom:8px;">' +
+            '<div style="font-size:12px; font-weight:800; color:var(--text-3); margin:4px 3px;">' + esc(t) + '</div>' +
+            members.map(function(r) {
+              var on = Boolean(ASSIGN_SET[r.name]);
+              return (
+                '<span class="assign-chip' + (on ? ' on' : '') + '" data-n="' + esc(r.name) + '" onclick="toggleAssign(this.dataset.n)">' +
+                  (on ? '✓ ' : '') + esc(r.name) +
+                  (r.role === "시니어" ? ' <small style="font-weight:600; opacity:0.75;">시니어</small>' : '') +
+                '</span>'
+              );
+            }).join("") +
+          '</div>'
+        );
+      }).join("");
+
+      var stale = Object.keys(ASSIGN_SET).filter(function(n) { return !findRosterEntry(n); });
+      if (stale.length) {
+        html +=
+          '<div style="margin-top:6px;">' +
+            '<div style="font-size:12px; font-weight:800; color:var(--red); margin:4px 3px;">명단에 없는 이름 (클릭하면 배정에서 빠집니다)</div>' +
+            stale.map(function(n) {
+              return '<span class="assign-chip on" style="border-color:var(--red); color:var(--red); background:var(--red-bg);" data-n="' + esc(n) + '" onclick="toggleAssign(this.dataset.n)">✕ ' + esc(n) + '</span>';
+            }).join("") +
+          '</div>';
+      }
+
+      area.innerHTML = html;
+    }
+
+    function toggleAssign(name) {
+      if (ASSIGN_SET[name]) delete ASSIGN_SET[name];
+      else ASSIGN_SET[name] = true;
+      renderAssignChips();
+    }
+
+    function presetAssign(kind) {
+      var ev = document.getElementById("assignEvSel").value;
+      var me = findRosterEntry(ev);
+      if (!me) return;
+      if (kind === "TEAM") {
+        ASSIGN_SET = {};
+        ADM.rosterList.forEach(function(r) {
+          if (r.name !== ev && r.team === me.team) ASSIGN_SET[r.name] = true;
+        });
+        toast("같은 팀원으로 선택을 바꿨어요. 저장해야 반영됩니다");
+      } else if (kind === "SENIORS") {
+        ADM.rosterList.forEach(function(r) {
+          if (r.name !== ev && r.role === "시니어") ASSIGN_SET[r.name] = true;
+        });
+        toast("시니어를 선택에 추가했어요. 저장해야 반영됩니다");
+      }
+      renderAssignChips();
+    }
+
+    function saveSingleAssign() {
+      var ev = document.getElementById("assignEvSel").value;
+      if (!ev) return;
+      var targets = [];
+      (ADM.rosterList || []).forEach(function(r) {
+        if (ASSIGN_SET[r.name]) targets.push(r.name);
+      });
+      Object.keys(ASSIGN_SET).forEach(function(n) {
+        if (targets.indexOf(n) === -1) targets.push(n);
+      });
+      admRun(function(r) {
+        r.apiAdminUpdateSingleMemberTargets(ADM_PW, ADM_VIEW_MODE, ev, targets);
+      }, ev + " 님의 평가 대상을 저장했어요 (" + targets.length + "명)");
+    }
+
+    function saveBulkRoster() {
+      var txt = document.getElementById("rawRosterInput").value;
+      if (!txt.trim()) { toast("명단 내용이 비어 있습니다"); return; }
+      askConfirm("전체 명단 저장", "[" + modeLabel() + "] 배정 명단 시트를 입력한 내용으로 전부 덮어쓸까요?", "덮어쓰기", function() {
+        admRun(function(r) {
+          r.apiAdminSaveRoster(ADM_PW, ADM_VIEW_MODE, txt);
+        }, "전체 명단을 저장했어요");
+      });
+    }
+
+    function resetCurrentModeRoster() {
+      var msg = ADM_VIEW_MODE === "DEMO"
+        ? "예시 샌드박스(A~Z)를 처음 상태로 다시 만들까요?\n예시 배정 명단과 예시 응답 데이터가 모두 새로 생성됩니다."
+        : "RT 7기 실전 배정 명단을 기본 규칙(같은 팀원 + 시니어끼리 상호 평가)으로 되돌릴까요?\n제출된 응답 데이터는 그대로 유지됩니다.";
+      askConfirm("기본 배정으로 초기화", msg, "초기화", function() {
+        admRun(function(r) {
+          r.apiAdminResetDefaultRoster(ADM_PW, ADM_VIEW_MODE);
+        }, "기본 배정으로 초기화했어요");
+      }, true);
+    }
+
+    function changePortalMode(mode) {
+      if (!ADM) return;
+      if (ADM.portalMode === mode) {
+        toast(mode === "DEMO" ? "이미 예시(A~Z) 체험 모드입니다" : "이미 실전 모드입니다");
+        return;
+      }
+      var msg = mode === "DEMO"
+        ? "응시자 포털을 예시(A~Z) 체험 모드로 전환할까요?\n전환된 동안에는 부원 실명 조회와 실전 응답 제출이 되지 않습니다."
+        : "응시자 포털을 RT 7기 실전 모드로 전환할까요?";
+      askConfirm("응시자 포털 모드 전환", msg, "전환", function() {
+        admRun(function(r) {
+          r.apiAdminSetPortalMode(ADM_PW, mode, ADM_VIEW_MODE);
+        }, mode === "DEMO" ? "응시자 포털을 예시(A~Z) 모드로 전환했어요" : "응시자 포털을 실전 모드로 전환했어요", function() {
+          resetPortalSession();
+        });
+      });
+    }
+
+    function resetPortalSession() {
+      MEMBER = null;
+      SELF_ANS = {};
+      document.getElementById("portalStatusArea").classList.add("hidden");
+      document.getElementById("nameInput").value = "";
+    }
+
+    function clearLivePretestResponses() {
+      askConfirm(
+        "실전 응답 비우기",
+        "실전 시트(자가진단_응답 · 다면평가_응답)에 쌓인 응답을 모두 지울까요?\n다면평가 배정 명단은 유지되고, 지운 응답은 되돌릴 수 없습니다.",
+        "모두 지우기",
+        function() {
+          admRun(function(r) {
+            r.apiAdminClearLiveTestResponses(ADM_PW);
+          }, "실전 시트의 응답을 비웠어요 (배정 명단 유지)");
+        },
+        true
+      );
+    }
+
+    /* ---------------- 확인 모달 ---------------- */
+    function openModal(opts) {
+      closeModal();
+      var hasText = typeof opts.textValue === "string";
+      var wrap = document.createElement("div");
+      wrap.id = "rtModal";
+      wrap.style.cssText = "position:fixed; inset:0; z-index:400; background:rgba(25,31,40,0.45); display:flex; align-items:center; justify-content:center; padding:20px;";
+      wrap.innerHTML =
+        '<div style="background:#fff; border-radius:20px; padding:22px; width:100%; max-width:' + (hasText ? 520 : 420) + 'px; box-shadow:var(--shadow-float);">' +
+          '<div style="font-size:17px; font-weight:800; color:var(--text-1);">' + esc(opts.title || "확인") + '</div>' +
+          (opts.message ? '<div style="margin-top:8px; font-size:14px; color:var(--text-2); line-height:1.6; white-space:pre-line;">' + esc(opts.message) + '</div>' : '') +
+          (hasText ? '<textarea id="rtModalText" class="textarea" rows="9" readonly style="margin-top:12px; font-size:13px; font-weight:500;"></textarea>' : '') +
+          '<div style="display:flex; gap:8px; margin-top:18px;">' +
+            (opts.onOk ? '<button type="button" id="rtModalCancel" class="btn btn-gray" style="flex:1;">취소</button>' : '') +
+            '<button type="button" id="rtModalOk" class="btn ' + (opts.danger ? 'btn-red' : 'btn-purple') + '" style="flex:' + (opts.onOk ? 2 : 1) + ';">' + esc(opts.okText || "확인") + '</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(wrap);
+
+      wrap.addEventListener("click", function(e) { if (e.target === wrap) closeModal(); });
+      var okBtn = document.getElementById("rtModalOk");
+      var cancelBtn = document.getElementById("rtModalCancel");
+      if (cancelBtn) cancelBtn.onclick = closeModal;
+      okBtn.onclick = function() {
+        closeModal();
+        if (opts.onOk) opts.onOk();
+      };
+      if (hasText) {
+        var ta = document.getElementById("rtModalText");
+        ta.value = opts.textValue;
+        ta.focus();
+        ta.select();
+      } else {
+        (cancelBtn || okBtn).focus();
+      }
+    }
+
+    function closeModal() {
+      var m = document.getElementById("rtModal");
+      if (m && m.parentNode) m.parentNode.removeChild(m);
+    }
+
+    function askConfirm(title, message, okText, onOk, danger) {
+      openModal({ title: title, message: message, okText: okText, onOk: onOk, danger: danger });
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeModal();
+    });
+
+    /* ---------------- 미완료 명단 복사 ---------------- */
+    function copyIncompleteList() {
+      if (!ADM) return;
+      var list = ADM.memberMatrix.filter(function(m) { return !m.allDone; });
+      if (list.length === 0) { toast("미완료 인원이 없습니다"); return; }
+
+      var lines = ["[" + (ADM.viewMode === "DEMO" ? "예시 A~Z" : "RT 7기") + "] 역량진단 미완료 명단 (" + list.length + "명)"];
+      TEAM_LIST.concat(["기타"]).forEach(function(t) {
+        var members = list.filter(function(m) { return teamBucket(m.team) === t; });
+        if (members.length === 0) return;
+        lines.push("");
+        lines.push("■ " + t);
+        members.forEach(function(m) {
+          var parts = [];
+          if (!m.selfCompleted) parts.push("자가진단 미제출");
+          if (m.missingTargets.length) parts.push("다면평가 " + m.missingTargets.length + "명 남음 (" + m.missingTargets.join(", ") + ")");
+          lines.push("- " + m.name + ": " + parts.join(" / "));
+        });
+      });
+      copyText(lines.join("\n"), "미완료 명단 " + list.length + "명을 클립보드에 복사했어요");
+    }
+
+    function copyText(txt, okMsg) {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { toast(okMsg); return; }
+
+      function manualCopy() {
+        openModal({
+          title: "직접 복사해 주세요",
+          message: "브라우저가 자동 복사를 막고 있어요. 아래 내용을 전체 선택해 복사해 주세요.",
+          textValue: txt,
+          okText: "닫기"
+        });
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() { toast(okMsg); }, manualCopy);
+      } else {
+        manualCopy();
+      }
+    }
+  </script>
+</body>
+</html>
